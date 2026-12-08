@@ -31,6 +31,8 @@ npm run build
 
 Chaque push sur `main` lance le linter, les tests et le build, puis le déploiement sur GitHub Pages (`.github/workflows/deploy.yml`).
 
+Prérequis (une seule fois) : *Settings → Pages → Source : GitHub Actions*. Sans ce réglage, l'étape `deploy` échoue avec une erreur 404.
+
 ## Documentation
 
 - [Analyse de faisabilité et arbitrages](docs/ANALYSE-FAISABILITE.md)
