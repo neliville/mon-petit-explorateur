@@ -1,0 +1,274 @@
+{
+  "subject": "mathematics",
+  "defaultSource": {
+    "reference": "Arrêté du 22-10-2024 (JO du 25-10-2024), BO n°41 du 31-10-2024",
+    "document": "Annexe – Programme de mathématiques du cycle 2, partie CE1",
+    "url": "https://www.education.gouv.fr/sites/default/files/ensel135_annexe4.pdf",
+    "page": null,
+    "validationStatus": "to_verify"
+  },
+  "skills": [
+    {
+      "id": "CE1-MA-NUM-001",
+      "domain": "numbers",
+      "title": "Connaître la valeur des chiffres (centaines, dizaines, unités)",
+      "childTitle": "Le chiffre des centaines, des dizaines, des unités",
+      "description": "Pour un nombre jusqu'à 1 000, donner le chiffre des unités, des dizaines ou des centaines.",
+      "suggestedPeriods": [1, 2],
+      "prerequisites": [],
+      "generator": "placeValue",
+      "lesson": {
+        "explanation": "Dans 347 : 3 est le chiffre des centaines, 4 celui des dizaines, 7 celui des unités.",
+        "example": "Dans 205, le chiffre des dizaines est 0.",
+        "question": "Dans 618, quel est le chiffre des centaines ?",
+        "answer": "6"
+      }
+    },
+    {
+      "id": "CE1-MA-NUM-002",
+      "domain": "numbers",
+      "title": "Décomposer et recomposer un nombre jusqu'à 1 000",
+      "childTitle": "Construire un nombre avec des centaines, des dizaines et des unités",
+      "description": "Associer un nombre à sa décomposition en centaines, dizaines et unités, y compris non canonique.",
+      "suggestedPeriods": [1, 2, 3],
+      "prerequisites": ["CE1-MA-NUM-001"],
+      "generator": "decompose",
+      "lesson": {
+        "explanation": "1 centaine = 10 dizaines = 100 unités.",
+        "example": "4 centaines, 2 dizaines et 5 unités, c'est 425.",
+        "question": "3 centaines et 6 unités, c'est quel nombre ?",
+        "answer": "306"
+      }
+    },
+    {
+      "id": "CE1-MA-NUM-003",
+      "domain": "numbers",
+      "title": "Comparer des nombres jusqu'à 1 000 (<, >, =)",
+      "childTitle": "Plus grand ou plus petit ?",
+      "description": "Comparer deux nombres entiers inférieurs ou égaux à 1 000 en utilisant les symboles <, > et =.",
+      "suggestedPeriods": [1, 2],
+      "prerequisites": ["CE1-MA-NUM-001"],
+      "generator": "compare",
+      "lesson": {
+        "explanation": "On compare d'abord les centaines, puis les dizaines, puis les unités.",
+        "example": "452 > 425 car 5 dizaines, c'est plus que 2 dizaines.",
+        "question": "Quel signe entre 389 et 398 ?",
+        "answer": "<"
+      }
+    },
+    {
+      "id": "CE1-MA-NUM-004",
+      "domain": "numbers",
+      "title": "Ranger des nombres dans l'ordre croissant ou décroissant",
+      "childTitle": "Ranger les nombres",
+      "description": "Ordonner une liste de nombres jusqu'à 1 000.",
+      "suggestedPeriods": [2, 3],
+      "prerequisites": ["CE1-MA-NUM-003"],
+      "generator": "orderNumbers"
+    },
+    {
+      "id": "CE1-MA-NUM-005",
+      "domain": "numbers",
+      "title": "Compléter des suites de nombres (de 1 en 1, de 10 en 10, de 100 en 100)",
+      "childTitle": "Trouve le nombre suivant",
+      "description": "Poursuivre une suite numérique régulière, en avançant ou en reculant.",
+      "suggestedPeriods": [1, 2],
+      "prerequisites": ["CE1-MA-NUM-001"],
+      "generator": "sequence"
+    },
+    {
+      "id": "CE1-MA-NUM-006",
+      "domain": "numbers",
+      "title": "Encadrer un nombre entre deux dizaines ou deux centaines",
+      "childTitle": "Entre quels nombres ?",
+      "description": "Encadrer un nombre entier par les dizaines ou centaines consécutives.",
+      "suggestedPeriods": [2, 3],
+      "prerequisites": ["CE1-MA-NUM-003"],
+      "generator": "bracket"
+    },
+    {
+      "id": "CE1-MA-CAL-001",
+      "domain": "calculation",
+      "title": "Connaître les compléments à la dizaine supérieure",
+      "childTitle": "Combien pour arriver à la dizaine ?",
+      "description": "Trouver rapidement ce qu'il faut ajouter à un nombre pour atteindre la dizaine supérieure.",
+      "suggestedPeriods": [1],
+      "prerequisites": [],
+      "generator": "complement",
+      "lesson": {
+        "explanation": "Pour aller de 37 à 40, il faut ajouter 3.",
+        "example": "64 + 6 = 70",
+        "question": "58 + ? = 60",
+        "answer": "2"
+      }
+    },
+    {
+      "id": "CE1-MA-CAL-002",
+      "domain": "calculation",
+      "title": "Connaître les doubles des nombres inférieurs à 10 et les moitiés des nombres inférieurs à 20",
+      "childTitle": "Doubles et moitiés",
+      "description": "Restituer rapidement doubles et moitiés d'usage courant.",
+      "suggestedPeriods": [1, 2],
+      "prerequisites": [],
+      "generator": "doubleHalf",
+      "lesson": {
+        "explanation": "Le double de 7, c'est 7 + 7 = 14. La moitié de 14, c'est 7.",
+        "example": "Le double de 6 est 12. La moitié de 12 est 6.",
+        "question": "Quelle est la moitié de 18 ?",
+        "answer": "9"
+      }
+    },
+    {
+      "id": "CE1-MA-CAL-003",
+      "domain": "calculation",
+      "title": "Calculer des additions en ligne",
+      "childTitle": "Les additions",
+      "description": "Calculer mentalement ou en ligne des sommes, avec des nombres adaptés.",
+      "suggestedPeriods": [1, 2, 3],
+      "prerequisites": ["CE1-MA-CAL-001"],
+      "generator": "addition"
+    },
+    {
+      "id": "CE1-MA-CAL-004",
+      "domain": "calculation",
+      "title": "Calculer des soustractions en ligne",
+      "childTitle": "Les soustractions",
+      "description": "Calculer mentalement ou en ligne des différences, avec des nombres adaptés.",
+      "suggestedPeriods": [1, 2, 3],
+      "prerequisites": ["CE1-MA-CAL-001"],
+      "generator": "subtraction"
+    },
+    {
+      "id": "CE1-MA-CAL-005",
+      "domain": "calculation",
+      "title": "Poser et calculer une addition en colonnes",
+      "childTitle": "L'addition posée",
+      "description": "Poser et effectuer une addition de nombres à deux ou trois chiffres, avec ou sans retenue.",
+      "suggestedPeriods": [1, 2],
+      "prerequisites": ["CE1-MA-CAL-003"],
+      "generator": "columnAddition",
+      "lesson": {
+        "explanation": "On aligne les unités sous les unités. On commence par les unités. Si on dépasse 9, on pose une retenue.",
+        "example": "27 + 15 : 7 + 5 = 12, on écrit 2 et on retient 1. 1 + 2 + 1 = 4. Résultat : 42.",
+        "question": "36 + 47 = ?",
+        "answer": "83"
+      }
+    },
+    {
+      "id": "CE1-MA-CAL-006",
+      "domain": "calculation",
+      "title": "Poser et calculer une soustraction en colonnes",
+      "childTitle": "La soustraction posée",
+      "description": "Poser et effectuer une soustraction de nombres à deux ou trois chiffres (algorithme enseigné en classe).",
+      "suggestedPeriods": [3, 4],
+      "prerequisites": ["CE1-MA-CAL-004", "CE1-MA-CAL-005"],
+      "generator": "columnSubtraction"
+    },
+    {
+      "id": "CE1-MA-CAL-007",
+      "domain": "calculation",
+      "title": "Connaître la table de multiplication par 2 et multiplier par 10",
+      "childTitle": "La table de 2 et ×10",
+      "description": "Restituer les résultats de la table de 2 et des multiplications par 10.",
+      "suggestedPeriods": [2, 3],
+      "prerequisites": ["CE1-MA-CAL-002"],
+      "generator": "multiplicationEasy"
+    },
+    {
+      "id": "CE1-MA-CAL-008",
+      "domain": "calculation",
+      "title": "Connaître les tables de multiplication par 3, 4 et 5",
+      "childTitle": "Les tables de 3, 4 et 5",
+      "description": "Restituer les résultats des tables de 3, 4 et 5 (au plus tard en période 3 d'après les repères de progression).",
+      "suggestedPeriods": [3, 4, 5],
+      "prerequisites": ["CE1-MA-CAL-007"],
+      "generator": "multiplicationTables"
+    },
+    {
+      "id": "CE1-MA-FRA-001",
+      "domain": "fractions",
+      "title": "Reconnaître une fraction unité : un demi, un tiers, un quart",
+      "childTitle": "Les parts égales",
+      "description": "Associer une représentation d'un partage en parts égales à la fraction 1/2, 1/3 ou 1/4.",
+      "suggestedPeriods": [3, 4],
+      "prerequisites": [],
+      "generator": "fractionVisual",
+      "lesson": {
+        "explanation": "Quand on partage en parts égales : 2 parts, chaque part est un demi ; 3 parts, un tiers ; 4 parts, un quart.",
+        "example": "Une pizza coupée en 4 parts égales : une part est un quart (1/4).",
+        "question": "Une tarte coupée en 3 parts égales : comment s'appelle une part ?",
+        "answer": "Un tiers"
+      }
+    },
+    {
+      "id": "CE1-MA-PB-001",
+      "domain": "problems",
+      "title": "Résoudre des problèmes additifs et soustractifs à une étape",
+      "childTitle": "Les petits problèmes (+ et −)",
+      "description": "Résoudre des problèmes de recherche d'un état final, d'un état initial ou d'une transformation.",
+      "suggestedPeriods": [1, 2, 3, 4, 5],
+      "prerequisites": ["CE1-MA-CAL-003", "CE1-MA-CAL-004"],
+      "generator": "wordProblemAdd"
+    },
+    {
+      "id": "CE1-MA-PB-002",
+      "domain": "problems",
+      "title": "Résoudre des problèmes multiplicatifs et de partage",
+      "childTitle": "Les problèmes de groupes et de partages",
+      "description": "Résoudre des problèmes de groupements ou de partages équitables avec de petits nombres.",
+      "suggestedPeriods": [3, 4, 5],
+      "prerequisites": ["CE1-MA-CAL-007"],
+      "generator": "wordProblemMult"
+    },
+    {
+      "id": "CE1-MA-GM-001",
+      "domain": "measures",
+      "title": "Utiliser la monnaie : calculer une somme en euros",
+      "childTitle": "Compter l'argent",
+      "description": "Déterminer la valeur d'un ensemble de pièces et billets en euros.",
+      "suggestedPeriods": [2, 3],
+      "prerequisites": ["CE1-MA-CAL-003"],
+      "generator": "money"
+    },
+    {
+      "id": "CE1-MA-GM-002",
+      "domain": "measures",
+      "title": "Lire l'heure (heures, demies, quarts)",
+      "childTitle": "Quelle heure est-il ?",
+      "description": "Lire l'heure sur une horloge à aiguilles : heures entières, demi-heures et quarts d'heure.",
+      "suggestedPeriods": [3, 4, 5],
+      "prerequisites": [],
+      "generator": "clock",
+      "lesson": {
+        "explanation": "La petite aiguille montre les heures. La grande aiguille montre les minutes.",
+        "example": "Grande aiguille sur le 6 : c'est la demie (30 minutes).",
+        "question": "La grande aiguille est sur le 12, la petite sur le 3. Quelle heure est-il ?",
+        "answer": "3 heures"
+      }
+    },
+    {
+      "id": "CE1-MA-GM-003",
+      "domain": "measures",
+      "title": "Comparer et convertir des longueurs (m, cm)",
+      "childTitle": "Les longueurs",
+      "description": "Utiliser l'égalité 1 m = 100 cm pour comparer ou convertir des longueurs.",
+      "suggestedPeriods": [2, 3, 4],
+      "prerequisites": [],
+      "generator": "length",
+      "assessmentModes": ["interactive", "manual"],
+      "manualHint": "Mesurer avec une règle graduée un objet de la maison (au centimètre près)."
+    },
+    {
+      "id": "CE1-MA-GEO-001",
+      "domain": "geometry",
+      "title": "Reconnaître et nommer des figures planes",
+      "childTitle": "Les figures",
+      "description": "Reconnaître carré, rectangle, triangle, cercle et triangle rectangle.",
+      "suggestedPeriods": [1, 2, 3],
+      "prerequisites": [],
+      "generator": "shapes",
+      "assessmentModes": ["interactive", "manual"],
+      "manualHint": "Tracer un carré et un rectangle sur papier quadrillé avec une règle."
+    }
+  ]
+}

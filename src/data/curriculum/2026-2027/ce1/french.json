@@ -1,0 +1,246 @@
+{
+  "subject": "french",
+  "defaultSource": {
+    "reference": "Arrêté du 22-10-2024 (JO du 25-10-2024), BO n°41 du 31-10-2024",
+    "document": "Annexe – Programme de français du cycle 2, partie CE1",
+    "url": "https://www.education.gouv.fr/bo/2024/Hebdo41/MENE2415135A",
+    "page": null,
+    "validationStatus": "to_verify"
+  },
+  "skills": [
+    {
+      "id": "CE1-FR-LEC-001",
+      "domain": "reading",
+      "title": "Comprendre une phrase ou un court texte lu seul (informations explicites)",
+      "childTitle": "Je lis et je comprends",
+      "description": "Lire un court texte et retrouver une information explicite : qui, quoi, où, quand.",
+      "suggestedPeriods": [1, 2, 3, 4, 5],
+      "prerequisites": [],
+      "generator": "corpus:comprehension",
+      "lesson": {
+        "explanation": "Pour répondre, je relis le texte et je cherche le mot qui répond à la question.",
+        "example": "« Léa joue au parc. » Où joue Léa ? Au parc.",
+        "question": "« Le chien dort dans sa niche. » Où dort le chien ?",
+        "answer": "Dans sa niche."
+      }
+    },
+    {
+      "id": "CE1-FR-LEC-002",
+      "domain": "reading",
+      "title": "Lire à voix haute avec fluidité",
+      "childTitle": "Je lis à voix haute",
+      "description": "Lire un texte adapté à voix haute, de manière fluide et en respectant la ponctuation (évaluation par le parent).",
+      "suggestedPeriods": [1, 2, 3, 4, 5],
+      "prerequisites": [],
+      "generator": null,
+      "assessmentModes": ["manual"],
+      "manualHint": "Faire lire un court texte pendant une minute et noter la fluidité (mots lus, respect des pauses)."
+    },
+    {
+      "id": "CE1-FR-ORT-001",
+      "domain": "spelling",
+      "title": "Écrire « m » devant m, b, p (son [ɔ̃] : on / om)",
+      "childTitle": "on ou om ?",
+      "description": "Choisir entre on et om selon la lettre qui suit.",
+      "suggestedPeriods": [1, 2],
+      "prerequisites": [],
+      "generator": "corpus:onOm",
+      "lesson": {
+        "explanation": "Devant m, b, p, on écrit « om ». Sinon, on écrit « on ».",
+        "example": "une ombre, une pompe, un nombre — mais un bonbon, un pont.",
+        "question": "un c…ptoir : on ou om ?",
+        "answer": "om (devant p) : un comptoir"
+      }
+    },
+    {
+      "id": "CE1-FR-ORT-002",
+      "domain": "spelling",
+      "title": "Écrire le son [ɑ̃] : an / en / am / em",
+      "childTitle": "an, en, am ou em ?",
+      "description": "Choisir la bonne graphie du son [ɑ̃] dans des mots fréquents.",
+      "suggestedPeriods": [2, 3],
+      "prerequisites": ["CE1-FR-ORT-001"],
+      "generator": "corpus:anEn"
+    },
+    {
+      "id": "CE1-FR-ORT-003",
+      "domain": "spelling",
+      "title": "Marquer le pluriel du nom (-s, -x)",
+      "childTitle": "Un ou plusieurs ?",
+      "description": "Choisir la forme du nom ou du groupe nominal accordée au singulier ou au pluriel.",
+      "suggestedPeriods": [2, 3],
+      "prerequisites": ["CE1-FR-GRA-004"],
+      "generator": "corpus:plural"
+    },
+    {
+      "id": "CE1-FR-ORT-004",
+      "domain": "spelling",
+      "title": "Écrire sous la dictée des mots fréquents",
+      "childTitle": "La dictée de mots",
+      "description": "Écrire correctement des mots fréquents et des mots invariables dictés (évaluation papier par le parent).",
+      "suggestedPeriods": [1, 2, 3, 4, 5],
+      "prerequisites": [],
+      "generator": null,
+      "assessmentModes": ["manual"],
+      "manualHint": "Dicter 10 mots de la liste de la semaine, puis enregistrer le nombre de mots justes."
+    },
+    {
+      "id": "CE1-FR-GRA-001",
+      "domain": "grammar",
+      "title": "Identifier le verbe dans une phrase",
+      "childTitle": "Trouve le verbe",
+      "description": "Repérer le verbe conjugué d'une phrase simple, en s'aidant du changement de temps (hier, demain).",
+      "suggestedPeriods": [1, 2],
+      "prerequisites": [],
+      "generator": "corpus:verb",
+      "lesson": {
+        "explanation": "Le verbe indique ce que l'on fait. Il change quand on dit « hier » ou « demain ».",
+        "example": "Léo mange. Hier, Léo mangeait. Demain, Léo mangera. Le verbe est « mange ».",
+        "question": "Dans « La poule picore le grain », quel est le verbe ?",
+        "answer": "picore"
+      }
+    },
+    {
+      "id": "CE1-FR-GRA-002",
+      "domain": "grammar",
+      "title": "Identifier le sujet du verbe",
+      "childTitle": "Trouve qui fait l'action",
+      "description": "Repérer le sujet d'une phrase simple en posant la question « Qui est-ce qui ? ».",
+      "suggestedPeriods": [1, 2],
+      "prerequisites": ["CE1-FR-GRA-001"],
+      "generator": "corpus:subject",
+      "lesson": {
+        "explanation": "Le sujet indique de qui ou de quoi on parle. On le trouve avec « Qui est-ce qui ? ».",
+        "example": "Le petit chat dort. Qui est-ce qui dort ? Le petit chat.",
+        "question": "« Mes cousins arrivent ce soir. » Qui est-ce qui arrive ?",
+        "answer": "Mes cousins"
+      }
+    },
+    {
+      "id": "CE1-FR-GRA-003",
+      "domain": "grammar",
+      "title": "Distinguer nom commun et nom propre",
+      "childTitle": "Nom commun ou nom propre ?",
+      "description": "Classer un nom en nom commun ou nom propre (majuscule, personne ou lieu unique).",
+      "suggestedPeriods": [1, 2],
+      "prerequisites": [],
+      "generator": "corpus:nounType"
+    },
+    {
+      "id": "CE1-FR-GRA-004",
+      "domain": "grammar",
+      "title": "Identifier le genre et le nombre d'un nom grâce au déterminant",
+      "childTitle": "le, la, les, un, une, des",
+      "description": "Choisir le déterminant qui convient (masculin, féminin, singulier, pluriel).",
+      "suggestedPeriods": [1, 2, 3],
+      "prerequisites": ["CE1-FR-GRA-003"],
+      "generator": "corpus:determiner"
+    },
+    {
+      "id": "CE1-FR-GRA-005",
+      "domain": "grammar",
+      "title": "Utiliser la ponctuation de fin de phrase",
+      "childTitle": "Point, point d'interrogation ou point d'exclamation ?",
+      "description": "Choisir le signe de ponctuation adapté à la fin d'une phrase.",
+      "suggestedPeriods": [1, 2],
+      "prerequisites": [],
+      "generator": "corpus:punctuation"
+    },
+    {
+      "id": "CE1-FR-CON-001",
+      "domain": "conjugation",
+      "title": "Situer une action dans le temps (passé, présent, futur)",
+      "childTitle": "Hier, aujourd'hui ou demain ?",
+      "description": "Associer une phrase au passé, au présent ou au futur.",
+      "suggestedPeriods": [1, 2],
+      "prerequisites": ["CE1-FR-GRA-001"],
+      "generator": "corpus:tense"
+    },
+    {
+      "id": "CE1-FR-CON-002",
+      "domain": "conjugation",
+      "title": "Conjuguer être et avoir au présent",
+      "childTitle": "être et avoir au présent",
+      "description": "Choisir la forme conjuguée de être ou avoir au présent selon le pronom sujet.",
+      "suggestedPeriods": [2, 3],
+      "prerequisites": ["CE1-FR-GRA-002"],
+      "generator": "corpus:etreAvoir"
+    },
+    {
+      "id": "CE1-FR-VOC-001",
+      "domain": "vocabulary",
+      "title": "Trouver le contraire d'un mot",
+      "childTitle": "Les contraires",
+      "description": "Associer un mot à son contraire.",
+      "suggestedPeriods": [1, 2, 3],
+      "prerequisites": [],
+      "generator": "corpus:antonym"
+    },
+    {
+      "id": "CE1-FR-VOC-002",
+      "domain": "vocabulary",
+      "title": "Trouver un synonyme",
+      "childTitle": "Les mots qui veulent dire la même chose",
+      "description": "Associer un mot à un mot de sens proche.",
+      "suggestedPeriods": [2, 3, 4],
+      "prerequisites": [],
+      "generator": "corpus:synonym"
+    },
+    {
+      "id": "CE1-FR-VOC-003",
+      "domain": "vocabulary",
+      "title": "Ranger des mots dans l'ordre alphabétique",
+      "childTitle": "L'ordre alphabétique",
+      "description": "Ranger des mots selon la première, puis la deuxième lettre.",
+      "suggestedPeriods": [1, 2, 3],
+      "prerequisites": [],
+      "generator": "alphabetical"
+    },
+    {
+      "id": "CE1-FR-VOC-004",
+      "domain": "vocabulary",
+      "title": "Catégoriser des mots (trouver l'intrus)",
+      "childTitle": "Trouve l'intrus",
+      "description": "Identifier le mot qui n'appartient pas à une catégorie (animaux, fruits, outils…).",
+      "suggestedPeriods": [1, 2],
+      "prerequisites": [],
+      "generator": "corpus:category"
+    },
+    {
+      "id": "CE1-FR-ECR-001",
+      "domain": "writing",
+      "title": "Copier un texte court en écriture cursive",
+      "childTitle": "Je copie en attaché",
+      "description": "Copier sans erreur un texte court, lisiblement, en écriture cursive (évaluation sur cahier par le parent).",
+      "suggestedPeriods": [1, 2, 3, 4, 5],
+      "prerequisites": [],
+      "generator": null,
+      "assessmentModes": ["manual"],
+      "manualHint": "Faire copier 3 lignes : vérifier lisibilité, liaisons et absence d'erreurs."
+    },
+    {
+      "id": "CE1-FR-ECR-002",
+      "domain": "writing",
+      "title": "Produire une phrase ou un texte court",
+      "childTitle": "J'écris mes phrases",
+      "description": "Écrire quelques phrases cohérentes à partir d'une image ou d'une consigne (évaluation par le parent).",
+      "suggestedPeriods": [2, 3, 4, 5],
+      "prerequisites": [],
+      "generator": null,
+      "assessmentModes": ["manual"],
+      "manualHint": "Proposer une image et demander 2 ou 3 phrases : majuscule, point, sens."
+    },
+    {
+      "id": "CE1-FR-ORA-001",
+      "domain": "oral",
+      "title": "Raconter, décrire, reformuler à l'oral",
+      "childTitle": "Je raconte",
+      "description": "Raconter un événement ou reformuler une histoire entendue de façon compréhensible (évaluation par le parent).",
+      "suggestedPeriods": [1, 2, 3, 4, 5],
+      "prerequisites": [],
+      "generator": null,
+      "assessmentModes": ["manual"],
+      "manualHint": "Après une histoire du soir, demander de la raconter avec ses mots."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "curriculumVersion": "2026-2027",
+  "grade": "CE1",
+  "status": "draft",
+  "statusNote": "Référentiel de travail : intitulés reformulés d'après les programmes, références de pages à compléter et à faire valider (voir docs/PEDAGOGICAL-VALIDATION.md).",
+  "worlds": [
+    { "id": "french", "name": "Forêt des mots", "subject": "french", "color": "#F28B82", "icon": "trees", "interactive": true },
+    { "id": "mathematics", "name": "Île des nombres", "subject": "mathematics", "color": "#3979D9", "icon": "palmtree", "interactive": true },
+    { "id": "discovery", "name": "Planète des découvertes", "subject": "discovery", "color": "#2DAA85", "icon": "globe", "interactive": false },
+    { "id": "languages", "name": "Village des langues", "subject": "languages", "color": "#6759D1", "icon": "languages", "interactive": false },
+    { "id": "civics", "name": "Royaume du vivre ensemble", "subject": "civics", "color": "#E9A23B", "icon": "handshake", "interactive": false },
+    { "id": "arts", "name": "Atelier des artistes", "subject": "arts", "color": "#EE94B6", "icon": "palette", "interactive": false },
+    { "id": "sport", "name": "Parc des champions", "subject": "sport", "color": "#237A57", "icon": "trophy", "interactive": false }
+  ],
+  "subjects": {
+    "french": "Français",
+    "mathematics": "Mathématiques",
+    "discovery": "Questionner le monde",
+    "languages": "Langues vivantes",
+    "civics": "EMC et vie affective",
+    "arts": "Arts",
+    "sport": "EPS"
+  },
+  "domains": {
+    "reading": "Lecture et compréhension",
+    "spelling": "Orthographe",
+    "grammar": "Grammaire",
+    "conjugation": "Conjugaison",
+    "vocabulary": "Vocabulaire",
+    "writing": "Écriture",
+    "oral": "Langage oral",
+    "numbers": "Nombres",
+    "calculation": "Calcul",
+    "fractions": "Fractions",
+    "problems": "Résolution de problèmes",
+    "measures": "Grandeurs et mesures",
+    "geometry": "Espace et géométrie",
+    "living": "Le vivant",
+    "matter": "La matière",
+    "objects": "Les objets",
+    "time": "Le temps",
+    "space": "L'espace",
+    "languages": "Langue vivante",
+    "civics": "Enseignement moral et civique",
+    "evar": "Vie affective et relationnelle",
+    "visual-arts": "Arts plastiques",
+    "music": "Éducation musicale",
+    "sport": "Éducation physique et sportive"
+  }
+}

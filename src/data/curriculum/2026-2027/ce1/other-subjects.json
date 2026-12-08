@@ -1,0 +1,140 @@
+{
+  "subject": "other",
+  "note": "Disciplines suivies par évaluation parentale dans le MVP. Pour 2026-2027, les nouveaux programmes de sciences et technologie, d'histoire-géographie, de langues vivantes et d'EPS ne s'appliquent qu'au CP ; le CE1 reste sur le programme de cycle 2 consolidé (BO n°31 du 30-07-2020). Ces disciplines basculeront sur les nouveaux programmes en CE2 (2027-2028) : à intégrer lors de l'extension CE2.",
+  "defaultSource": {
+    "reference": "Programme du cycle 2 consolidé, BO n°31 du 30-07-2020",
+    "document": "Programme d'enseignement du cycle des apprentissages fondamentaux (hors français et mathématiques)",
+    "url": "https://eduscol.education.gouv.fr/4347/enseigner-au-cycle-2",
+    "page": null,
+    "validationStatus": "to_verify"
+  },
+  "skills": [
+    {
+      "id": "CE1-QLM-VIV-001",
+      "subject": "discovery",
+      "domain": "living",
+      "title": "Connaître des caractéristiques du monde vivant (cycle de vie, besoins des êtres vivants)",
+      "childTitle": "Les êtres vivants",
+      "description": "Observer et décrire des animaux et des végétaux, leurs besoins et leur développement.",
+      "suggestedPeriods": [1, 2, 3, 4, 5],
+      "assessmentModes": ["manual"],
+      "manualHint": "Observer une plante qui pousse et la décrire (besoins : eau, lumière)."
+    },
+    {
+      "id": "CE1-QLM-MAT-001",
+      "subject": "discovery",
+      "domain": "matter",
+      "title": "Identifier les trois états de l'eau",
+      "childTitle": "L'eau : solide, liquide, gaz",
+      "description": "Observer et nommer les états solide et liquide de l'eau et le passage de l'un à l'autre.",
+      "suggestedPeriods": [2, 3],
+      "assessmentModes": ["manual"],
+      "manualHint": "Expérience glaçon : observer la fusion et en parler."
+    },
+    {
+      "id": "CE1-QLM-OBJ-001",
+      "subject": "discovery",
+      "domain": "objects",
+      "title": "Utiliser des objets techniques et réaliser un circuit simple",
+      "childTitle": "Les objets et les machines",
+      "description": "Comprendre la fonction et le fonctionnement d'objets fabriqués simples.",
+      "suggestedPeriods": [3, 4, 5],
+      "assessmentModes": ["manual"]
+    },
+    {
+      "id": "CE1-QLM-TPS-001",
+      "subject": "discovery",
+      "domain": "time",
+      "title": "Se repérer dans le temps (calendrier, jours, mois, saisons)",
+      "childTitle": "Le temps qui passe",
+      "description": "Utiliser le calendrier, nommer jours, mois et saisons, situer des événements.",
+      "suggestedPeriods": [1, 2, 3],
+      "assessmentModes": ["manual"],
+      "manualHint": "Retrouver la date du jour et son anniversaire sur un calendrier."
+    },
+    {
+      "id": "CE1-QLM-ESP-001",
+      "subject": "discovery",
+      "domain": "space",
+      "title": "Se repérer dans l'espace et le représenter (plan, carte)",
+      "childTitle": "Les plans et les cartes",
+      "description": "Lire un plan simple, situer des lieux, utiliser un vocabulaire spatial.",
+      "suggestedPeriods": [2, 3, 4],
+      "assessmentModes": ["manual"]
+    },
+    {
+      "id": "CE1-LV-001",
+      "subject": "languages",
+      "domain": "languages",
+      "title": "Comprendre et utiliser des expressions familières dans une langue vivante",
+      "childTitle": "Je parle une autre langue",
+      "description": "Saluer, se présenter, compter, nommer couleurs et animaux dans la langue étudiée.",
+      "suggestedPeriods": [1, 2, 3, 4, 5],
+      "assessmentModes": ["manual"]
+    },
+    {
+      "id": "CE1-EMC-001",
+      "subject": "civics",
+      "domain": "civics",
+      "title": "Respecter les règles de vie collective et coopérer",
+      "childTitle": "Vivre ensemble",
+      "description": "Comprendre et respecter les règles, exprimer ses émotions, coopérer.",
+      "suggestedPeriods": [1, 2, 3, 4, 5],
+      "assessmentModes": ["manual"],
+      "source": {
+        "reference": "Programme d'EMC en vigueur pour le CE1 en 2026-2027",
+        "document": "Programme d'enseignement moral et civique du cycle 2",
+        "url": "https://eduscol.education.gouv.fr/4347/enseigner-au-cycle-2",
+        "page": null,
+        "validationStatus": "to_verify"
+      }
+    },
+    {
+      "id": "CE1-EVAR-001",
+      "subject": "civics",
+      "domain": "evar",
+      "title": "Éducation à la vie affective et relationnelle : connaître son corps, ses émotions, le respect de l'autre",
+      "childTitle": "Mes émotions et les autres",
+      "description": "Nommer ses émotions, connaître les règles du respect de son corps et de celui des autres.",
+      "suggestedPeriods": [1, 2, 3, 4, 5],
+      "assessmentModes": ["manual"],
+      "source": {
+        "reference": "Programme d'éducation à la vie affective et relationnelle (EVAR)",
+        "document": "Programme EVAR – école élémentaire",
+        "url": "https://eduscol.education.gouv.fr/4347/enseigner-au-cycle-2",
+        "page": null,
+        "validationStatus": "to_verify"
+      }
+    },
+    {
+      "id": "CE1-ART-001",
+      "subject": "arts",
+      "domain": "visual-arts",
+      "title": "Expérimenter, produire, créer (arts plastiques)",
+      "childTitle": "Je crée",
+      "description": "Réaliser des productions plastiques en explorant outils, matériaux et gestes.",
+      "suggestedPeriods": [1, 2, 3, 4, 5],
+      "assessmentModes": ["manual"]
+    },
+    {
+      "id": "CE1-MUS-001",
+      "subject": "arts",
+      "domain": "music",
+      "title": "Chanter et écouter (éducation musicale)",
+      "childTitle": "Je chante et j'écoute",
+      "description": "Chanter une mélodie simple, écouter et décrire un extrait musical.",
+      "suggestedPeriods": [1, 2, 3, 4, 5],
+      "assessmentModes": ["manual"]
+    },
+    {
+      "id": "CE1-EPS-001",
+      "subject": "sport",
+      "domain": "sport",
+      "title": "Courir, sauter, lancer ; adapter ses déplacements ; coopérer dans des jeux",
+      "childTitle": "Je bouge",
+      "description": "Pratiquer des activités physiques variées en respectant les règles.",
+      "suggestedPeriods": [1, 2, 3, 4, 5],
+      "assessmentModes": ["manual"]
+    }
+  ]
+}

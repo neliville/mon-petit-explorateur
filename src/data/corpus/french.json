@@ -1,0 +1,1440 @@
+{
+  "version": "2026-12-08",
+  "validationStatus": "to_verify",
+  "note": "Corpus éditorial rédigé à la main. Chaque item doit être relu par un adulte avant d'être considéré comme validé (docs/PEDAGOGICAL-VALIDATION.md).",
+  "sentences": [
+    {
+      "t": "Le petit chat dort sur le canapé.",
+      "s": [
+        0,
+        1,
+        2
+      ],
+      "v": [
+        3
+      ],
+      "d": 1
+    },
+    {
+      "t": "Léa mange une pomme.",
+      "s": [
+        0
+      ],
+      "v": [
+        1
+      ],
+      "d": 1
+    },
+    {
+      "t": "Les enfants jouent dans la cour.",
+      "s": [
+        0,
+        1
+      ],
+      "v": [
+        2
+      ],
+      "d": 1
+    },
+    {
+      "t": "Mon frère lit une bande dessinée.",
+      "s": [
+        0,
+        1
+      ],
+      "v": [
+        2
+      ],
+      "d": 1
+    },
+    {
+      "t": "Nous chantons une chanson.",
+      "s": [
+        0
+      ],
+      "v": [
+        1
+      ],
+      "d": 1
+    },
+    {
+      "t": "Le vent souffle très fort.",
+      "s": [
+        0,
+        1
+      ],
+      "v": [
+        2
+      ],
+      "d": 1
+    },
+    {
+      "t": "La maîtresse écrit au tableau.",
+      "s": [
+        0,
+        1
+      ],
+      "v": [
+        2
+      ],
+      "d": 1
+    },
+    {
+      "t": "Tu ranges ta chambre.",
+      "s": [
+        0
+      ],
+      "v": [
+        1
+      ],
+      "d": 1
+    },
+    {
+      "t": "Elles dessinent un beau château.",
+      "s": [
+        0
+      ],
+      "v": [
+        1
+      ],
+      "d": 1
+    },
+    {
+      "t": "Le boulanger fabrique du pain.",
+      "s": [
+        0,
+        1
+      ],
+      "v": [
+        2
+      ],
+      "d": 1
+    },
+    {
+      "t": "Mes parents travaillent au jardin.",
+      "s": [
+        0,
+        1
+      ],
+      "v": [
+        2
+      ],
+      "d": 1
+    },
+    {
+      "t": "Les oiseaux construisent un nid.",
+      "s": [
+        0,
+        1
+      ],
+      "v": [
+        2
+      ],
+      "d": 2
+    },
+    {
+      "t": "Le gros chien noir aboie.",
+      "s": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "v": [
+        4
+      ],
+      "d": 2
+    },
+    {
+      "t": "Ma grand-mère prépare une tarte aux pommes.",
+      "s": [
+        0,
+        1
+      ],
+      "v": [
+        2
+      ],
+      "d": 2
+    },
+    {
+      "t": "Le facteur apporte une lettre.",
+      "s": [
+        0,
+        1
+      ],
+      "v": [
+        2
+      ],
+      "d": 2
+    },
+    {
+      "t": "Les élèves de la classe préparent un spectacle.",
+      "s": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "v": [
+        5
+      ],
+      "d": 3
+    },
+    {
+      "t": "Ce matin, Paul promène son chien.",
+      "s": [
+        2
+      ],
+      "v": [
+        3
+      ],
+      "d": 3
+    },
+    {
+      "t": "Dans la forêt, les écureuils cachent des noisettes.",
+      "s": [
+        3,
+        4
+      ],
+      "v": [
+        5
+      ],
+      "d": 3
+    },
+    {
+      "t": "Le soir, je regarde les étoiles.",
+      "s": [
+        2
+      ],
+      "v": [
+        3
+      ],
+      "d": 3
+    },
+    {
+      "t": "La petite fille aux cheveux bouclés court vite.",
+      "s": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "v": [
+        6
+      ],
+      "d": 3
+    }
+  ],
+  "comprehension": [
+    {
+      "text": "Ce matin, Tom a mis ses bottes rouges. Il est allé au marché avec son papa. Ils ont acheté des carottes et du fromage.",
+      "d": 1,
+      "questions": [
+        {
+          "q": "Qu'est-ce que Tom a mis ?",
+          "a": "Ses bottes rouges",
+          "o": [
+            "Son manteau bleu",
+            "Ses chaussons"
+          ]
+        },
+        {
+          "q": "Avec qui Tom va-t-il au marché ?",
+          "a": "Avec son papa",
+          "o": [
+            "Avec sa maman",
+            "Avec son frère"
+          ]
+        },
+        {
+          "q": "Qu'est-ce qu'ils ont acheté ?",
+          "a": "Des carottes et du fromage",
+          "o": [
+            "Des pommes et du pain",
+            "Du poisson"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Lila a un petit lapin blanc. Il s'appelle Flocon. Tous les soirs, Lila lui donne des feuilles de salade.",
+      "d": 1,
+      "questions": [
+        {
+          "q": "Comment s'appelle le lapin ?",
+          "a": "Flocon",
+          "o": [
+            "Neige",
+            "Caramel"
+          ]
+        },
+        {
+          "q": "De quelle couleur est le lapin ?",
+          "a": "Blanc",
+          "o": [
+            "Gris",
+            "Noir"
+          ]
+        },
+        {
+          "q": "Que mange Flocon le soir ?",
+          "a": "Des feuilles de salade",
+          "o": [
+            "Des carottes",
+            "Du pain"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Il pleut. Sami reste à la maison. Il construit une grande tour avec ses cubes. Soudain, son chat saute sur la table et la tour tombe !",
+      "d": 2,
+      "questions": [
+        {
+          "q": "Où est Sami ?",
+          "a": "À la maison",
+          "o": [
+            "À l'école",
+            "Au parc"
+          ]
+        },
+        {
+          "q": "Que construit Sami ?",
+          "a": "Une tour",
+          "o": [
+            "Un pont",
+            "Un bateau"
+          ]
+        },
+        {
+          "q": "Pourquoi la tour tombe-t-elle ?",
+          "a": "Le chat saute sur la table",
+          "o": [
+            "Sami tombe",
+            "Le vent souffle"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Le hérisson dort tout l'hiver. Au printemps, il se réveille et cherche des insectes et des vers de terre à manger.",
+      "d": 2,
+      "questions": [
+        {
+          "q": "Quand le hérisson dort-il ?",
+          "a": "Tout l'hiver",
+          "o": [
+            "Tout l'été",
+            "Seulement la nuit"
+          ]
+        },
+        {
+          "q": "Que cherche le hérisson au printemps ?",
+          "a": "Des insectes et des vers de terre",
+          "o": [
+            "Des pommes",
+            "Des graines"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Samedi, Nina fête son anniversaire. Elle a sept ans. Ses amis apportent des cadeaux et sa mamie prépare un gâteau au chocolat.",
+      "d": 1,
+      "questions": [
+        {
+          "q": "Quel âge a Nina ?",
+          "a": "Sept ans",
+          "o": [
+            "Six ans",
+            "Huit ans"
+          ]
+        },
+        {
+          "q": "Qui prépare le gâteau ?",
+          "a": "Sa mamie",
+          "o": [
+            "Sa maman",
+            "Ses amis"
+          ]
+        },
+        {
+          "q": "Quel jour Nina fête-t-elle son anniversaire ?",
+          "a": "Samedi",
+          "o": [
+            "Dimanche",
+            "Mercredi"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Le bateau de Marin est tout petit. Il est en papier. Marin le pose sur l'eau de la rivière et le regarde partir.",
+      "d": 2,
+      "questions": [
+        {
+          "q": "En quoi est fait le bateau ?",
+          "a": "En papier",
+          "o": [
+            "En bois",
+            "En plastique"
+          ]
+        },
+        {
+          "q": "Où Marin pose-t-il le bateau ?",
+          "a": "Sur l'eau de la rivière",
+          "o": [
+            "Dans la baignoire",
+            "Sur la mer"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "À la ferme, la poule a pondu trois œufs. Le fermier les ramasse dans un panier. La vache, elle, donne du lait.",
+      "d": 2,
+      "questions": [
+        {
+          "q": "Combien d'œufs la poule a-t-elle pondus ?",
+          "a": "Trois",
+          "o": [
+            "Deux",
+            "Cinq"
+          ]
+        },
+        {
+          "q": "Qui ramasse les œufs ?",
+          "a": "Le fermier",
+          "o": [
+            "La vache",
+            "La poule"
+          ]
+        },
+        {
+          "q": "Que donne la vache ?",
+          "a": "Du lait",
+          "o": [
+            "Des œufs",
+            "De la laine"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Jules met son bonnet, ses gants et son écharpe. Dehors, tout est blanc et le lac est gelé.",
+      "d": 3,
+      "questions": [
+        {
+          "q": "En quelle saison sommes-nous ?",
+          "a": "En hiver",
+          "o": [
+            "En été",
+            "Au printemps"
+          ]
+        },
+        {
+          "q": "Pourquoi tout est-il blanc dehors ?",
+          "a": "Il a neigé",
+          "o": [
+            "Il fait nuit",
+            "Le soleil brille"
+          ]
+        }
+      ]
+    }
+  ],
+  "onOm": [
+    {
+      "w": "une …bre",
+      "full": "une ombre",
+      "a": "om"
+    },
+    {
+      "w": "un p…pier",
+      "full": "un pompier",
+      "a": "om"
+    },
+    {
+      "w": "un n…bre",
+      "full": "un nombre",
+      "a": "om"
+    },
+    {
+      "w": "une tr…pette",
+      "full": "une trompette",
+      "a": "om"
+    },
+    {
+      "w": "un c…pas",
+      "full": "un compas",
+      "a": "om"
+    },
+    {
+      "w": "t…ber",
+      "full": "tomber",
+      "a": "om"
+    },
+    {
+      "w": "c…pter",
+      "full": "compter",
+      "a": "om"
+    },
+    {
+      "w": "une col…be",
+      "full": "une colombe",
+      "a": "om"
+    },
+    {
+      "w": "s…bre",
+      "full": "sombre",
+      "a": "om"
+    },
+    {
+      "w": "un p…pon",
+      "full": "un pompon",
+      "a": "om"
+    },
+    {
+      "w": "un p…t",
+      "full": "un pont",
+      "a": "on"
+    },
+    {
+      "w": "une m…tagne",
+      "full": "une montagne",
+      "a": "on"
+    },
+    {
+      "w": "le m…de",
+      "full": "le monde",
+      "a": "on"
+    },
+    {
+      "w": "la c…fiture",
+      "full": "la confiture",
+      "a": "on"
+    },
+    {
+      "w": "un sav…",
+      "full": "un savon",
+      "a": "on"
+    },
+    {
+      "w": "un poiss…",
+      "full": "un poisson",
+      "a": "on"
+    },
+    {
+      "w": "un ball…",
+      "full": "un ballon",
+      "a": "on"
+    },
+    {
+      "w": "r…d",
+      "full": "rond",
+      "a": "on"
+    },
+    {
+      "w": "un bouch…",
+      "full": "un bouchon",
+      "a": "on"
+    }
+  ],
+  "anEn": [
+    {
+      "w": "une l…pe",
+      "full": "une lampe",
+      "a": "am"
+    },
+    {
+      "w": "une ch…bre",
+      "full": "une chambre",
+      "a": "am"
+    },
+    {
+      "w": "une j…be",
+      "full": "une jambe",
+      "a": "am"
+    },
+    {
+      "w": "un ch…p",
+      "full": "un champ",
+      "a": "am"
+    },
+    {
+      "w": "le t…ps",
+      "full": "le temps",
+      "a": "em"
+    },
+    {
+      "w": "ens…ble",
+      "full": "ensemble",
+      "a": "em"
+    },
+    {
+      "w": "une t…pête",
+      "full": "une tempête",
+      "a": "em"
+    },
+    {
+      "w": "déc…bre",
+      "full": "décembre",
+      "a": "em"
+    },
+    {
+      "w": "le v…t",
+      "full": "le vent",
+      "a": "en"
+    },
+    {
+      "w": "une d…t",
+      "full": "une dent",
+      "a": "en"
+    },
+    {
+      "w": "souv…t",
+      "full": "souvent",
+      "a": "en"
+    },
+    {
+      "w": "une p…dule",
+      "full": "une pendule",
+      "a": "en"
+    },
+    {
+      "w": "un serp…t",
+      "full": "un serpent",
+      "a": "en"
+    },
+    {
+      "w": "un enf…t",
+      "full": "un enfant",
+      "a": "an"
+    },
+    {
+      "w": "un éléph…t",
+      "full": "un éléphant",
+      "a": "an"
+    },
+    {
+      "w": "un rub…",
+      "full": "un ruban",
+      "a": "an"
+    },
+    {
+      "w": "une pl…te",
+      "full": "une plante",
+      "a": "an"
+    },
+    {
+      "w": "dim…che",
+      "full": "dimanche",
+      "a": "an"
+    },
+    {
+      "w": "une tr…che",
+      "full": "une tranche",
+      "a": "an"
+    }
+  ],
+  "plural": [
+    {
+      "det": "des",
+      "sing": "chat",
+      "plur": "chats",
+      "want": "plur",
+      "d": 1
+    },
+    {
+      "det": "les",
+      "sing": "fleur",
+      "plur": "fleurs",
+      "want": "plur",
+      "d": 1
+    },
+    {
+      "det": "une",
+      "sing": "table",
+      "plur": "tables",
+      "want": "sing",
+      "d": 1
+    },
+    {
+      "det": "trois",
+      "sing": "livre",
+      "plur": "livres",
+      "want": "plur",
+      "d": 1
+    },
+    {
+      "det": "le",
+      "sing": "camion",
+      "plur": "camions",
+      "want": "sing",
+      "d": 1
+    },
+    {
+      "det": "mes",
+      "sing": "crayon",
+      "plur": "crayons",
+      "want": "plur",
+      "d": 1
+    },
+    {
+      "det": "des",
+      "sing": "jeu",
+      "plur": "jeux",
+      "want": "plur",
+      "d": 2,
+      "alt": "jeus"
+    },
+    {
+      "det": "les",
+      "sing": "gâteau",
+      "plur": "gâteaux",
+      "want": "plur",
+      "d": 2,
+      "alt": "gâteaus"
+    },
+    {
+      "det": "deux",
+      "sing": "bateau",
+      "plur": "bateaux",
+      "want": "plur",
+      "d": 2,
+      "alt": "bateaus"
+    },
+    {
+      "det": "un",
+      "sing": "oiseau",
+      "plur": "oiseaux",
+      "want": "sing",
+      "d": 2
+    },
+    {
+      "det": "ces",
+      "sing": "oiseau",
+      "plur": "oiseaux",
+      "want": "plur",
+      "d": 2,
+      "alt": "oiseaus"
+    },
+    {
+      "det": "des",
+      "sing": "cheval",
+      "plur": "chevaux",
+      "want": "plur",
+      "d": 3,
+      "alt": "chevals"
+    },
+    {
+      "det": "les",
+      "sing": "journal",
+      "plur": "journaux",
+      "want": "plur",
+      "d": 3,
+      "alt": "journals"
+    },
+    {
+      "det": "des",
+      "sing": "cheveu",
+      "plur": "cheveux",
+      "want": "plur",
+      "d": 3,
+      "alt": "cheveus"
+    },
+    {
+      "det": "plusieurs",
+      "sing": "ami",
+      "plur": "amis",
+      "want": "plur",
+      "d": 1
+    }
+  ],
+  "nounType": [
+    {
+      "w": "Paris",
+      "a": "propre"
+    },
+    {
+      "w": "Léo",
+      "a": "propre"
+    },
+    {
+      "w": "France",
+      "a": "propre"
+    },
+    {
+      "w": "Loire",
+      "a": "propre"
+    },
+    {
+      "w": "Marseille",
+      "a": "propre"
+    },
+    {
+      "w": "Lucie",
+      "a": "propre"
+    },
+    {
+      "w": "Afrique",
+      "a": "propre"
+    },
+    {
+      "w": "Médor",
+      "a": "propre"
+    },
+    {
+      "w": "table",
+      "a": "commun"
+    },
+    {
+      "w": "chien",
+      "a": "commun"
+    },
+    {
+      "w": "maison",
+      "a": "commun"
+    },
+    {
+      "w": "crayon",
+      "a": "commun"
+    },
+    {
+      "w": "école",
+      "a": "commun"
+    },
+    {
+      "w": "pomme",
+      "a": "commun"
+    },
+    {
+      "w": "rivière",
+      "a": "commun"
+    },
+    {
+      "w": "ville",
+      "a": "commun"
+    }
+  ],
+  "determiner": [
+    {
+      "n": "maison",
+      "a": "la",
+      "set": "def"
+    },
+    {
+      "n": "soleil",
+      "a": "le",
+      "set": "def"
+    },
+    {
+      "n": "fleur",
+      "a": "la",
+      "set": "def"
+    },
+    {
+      "n": "vélos",
+      "a": "les",
+      "set": "def"
+    },
+    {
+      "n": "jardin",
+      "a": "le",
+      "set": "def"
+    },
+    {
+      "n": "chaussettes",
+      "a": "les",
+      "set": "def"
+    },
+    {
+      "n": "lune",
+      "a": "la",
+      "set": "def"
+    },
+    {
+      "n": "bureau",
+      "a": "le",
+      "set": "def"
+    },
+    {
+      "n": "girafe",
+      "a": "une",
+      "set": "indef"
+    },
+    {
+      "n": "crayon",
+      "a": "un",
+      "set": "indef"
+    },
+    {
+      "n": "livres",
+      "a": "des",
+      "set": "indef"
+    },
+    {
+      "n": "école",
+      "a": "une",
+      "set": "indef"
+    },
+    {
+      "n": "avion",
+      "a": "un",
+      "set": "indef"
+    },
+    {
+      "n": "fourmis",
+      "a": "des",
+      "set": "indef"
+    },
+    {
+      "n": "voiture",
+      "a": "une",
+      "set": "indef"
+    },
+    {
+      "n": "ballons",
+      "a": "des",
+      "set": "indef"
+    }
+  ],
+  "punctuation": [
+    {
+      "t": "Comment t'appelles-tu",
+      "a": "?"
+    },
+    {
+      "t": "Où habites-tu",
+      "a": "?"
+    },
+    {
+      "t": "Est-ce que tu viens jouer",
+      "a": "?"
+    },
+    {
+      "t": "Quel âge as-tu",
+      "a": "?"
+    },
+    {
+      "t": "Quelle belle journée",
+      "a": "!"
+    },
+    {
+      "t": "Attention, le feu est rouge",
+      "a": "!"
+    },
+    {
+      "t": "Bravo, tu as gagné",
+      "a": "!"
+    },
+    {
+      "t": "Ouf, nous sommes arrivés",
+      "a": "!"
+    },
+    {
+      "t": "Le chat dort sur le lit",
+      "a": "."
+    },
+    {
+      "t": "J'aime les gâteaux",
+      "a": "."
+    },
+    {
+      "t": "Le train part à huit heures",
+      "a": "."
+    },
+    {
+      "t": "Ma sœur a sept ans",
+      "a": "."
+    }
+  ],
+  "tense": [
+    {
+      "t": "Hier, nous sommes allés à la piscine.",
+      "a": "passé"
+    },
+    {
+      "t": "L'année dernière, j'habitais à Lyon.",
+      "a": "passé"
+    },
+    {
+      "t": "Autrefois, les gens s'éclairaient à la bougie.",
+      "a": "passé"
+    },
+    {
+      "t": "Hier soir, il a neigé.",
+      "a": "passé"
+    },
+    {
+      "t": "Aujourd'hui, il pleut.",
+      "a": "présent"
+    },
+    {
+      "t": "Maintenant, Léo range ses jouets.",
+      "a": "présent"
+    },
+    {
+      "t": "En ce moment, maman lit un livre.",
+      "a": "présent"
+    },
+    {
+      "t": "Actuellement, le bébé dort.",
+      "a": "présent"
+    },
+    {
+      "t": "Demain, je partirai en vacances.",
+      "a": "futur"
+    },
+    {
+      "t": "La semaine prochaine, nous visiterons un château.",
+      "a": "futur"
+    },
+    {
+      "t": "Plus tard, je serai vétérinaire.",
+      "a": "futur"
+    },
+    {
+      "t": "Ce soir, nous mangerons des crêpes.",
+      "a": "futur"
+    }
+  ],
+  "etreAvoir": [
+    {
+      "before": "Je",
+      "after": "content.",
+      "verb": "être",
+      "a": "suis"
+    },
+    {
+      "before": "Tu",
+      "after": "en retard.",
+      "verb": "être",
+      "a": "es"
+    },
+    {
+      "before": "Elle",
+      "after": "très gentille.",
+      "verb": "être",
+      "a": "est"
+    },
+    {
+      "before": "Nous",
+      "after": "à la maison.",
+      "verb": "être",
+      "a": "sommes"
+    },
+    {
+      "before": "Vous",
+      "after": "fatigués.",
+      "verb": "être",
+      "a": "êtes"
+    },
+    {
+      "before": "Ils",
+      "after": "dans le jardin.",
+      "verb": "être",
+      "a": "sont"
+    },
+    {
+      "before": "Le chat",
+      "after": "sur le toit.",
+      "verb": "être",
+      "a": "est"
+    },
+    {
+      "before": "J'",
+      "after": "un vélo bleu.",
+      "verb": "avoir",
+      "a": "ai"
+    },
+    {
+      "before": "Tu",
+      "after": "faim.",
+      "verb": "avoir",
+      "a": "as"
+    },
+    {
+      "before": "Il",
+      "after": "une sœur.",
+      "verb": "avoir",
+      "a": "a"
+    },
+    {
+      "before": "Nous",
+      "after": "un chien.",
+      "verb": "avoir",
+      "a": "avons"
+    },
+    {
+      "before": "Vous",
+      "after": "de la chance.",
+      "verb": "avoir",
+      "a": "avez"
+    },
+    {
+      "before": "Elles",
+      "after": "des bottes rouges.",
+      "verb": "avoir",
+      "a": "ont"
+    },
+    {
+      "before": "Mes amis",
+      "after": "un ballon.",
+      "verb": "avoir",
+      "a": "ont"
+    }
+  ],
+  "antonyms": [
+    {
+      "w": "grand",
+      "a": "petit",
+      "g": "adj"
+    },
+    {
+      "w": "chaud",
+      "a": "froid",
+      "g": "adj"
+    },
+    {
+      "w": "rapide",
+      "a": "lent",
+      "g": "adj"
+    },
+    {
+      "w": "plein",
+      "a": "vide",
+      "g": "adj"
+    },
+    {
+      "w": "gentil",
+      "a": "méchant",
+      "g": "adj"
+    },
+    {
+      "w": "lourd",
+      "a": "léger",
+      "g": "adj"
+    },
+    {
+      "w": "propre",
+      "a": "sale",
+      "g": "adj"
+    },
+    {
+      "w": "jeune",
+      "a": "vieux",
+      "g": "adj"
+    },
+    {
+      "w": "facile",
+      "a": "difficile",
+      "g": "adj"
+    },
+    {
+      "w": "content",
+      "a": "triste",
+      "g": "adj"
+    },
+    {
+      "w": "mouillé",
+      "a": "sec",
+      "g": "adj"
+    },
+    {
+      "w": "ouvrir",
+      "a": "fermer",
+      "g": "verb"
+    },
+    {
+      "w": "monter",
+      "a": "descendre",
+      "g": "verb"
+    },
+    {
+      "w": "entrer",
+      "a": "sortir",
+      "g": "verb"
+    },
+    {
+      "w": "gagner",
+      "a": "perdre",
+      "g": "verb"
+    },
+    {
+      "w": "allumer",
+      "a": "éteindre",
+      "g": "verb"
+    },
+    {
+      "w": "le jour",
+      "a": "la nuit",
+      "g": "noun"
+    },
+    {
+      "w": "le début",
+      "a": "la fin",
+      "g": "noun"
+    },
+    {
+      "w": "devant",
+      "a": "derrière",
+      "g": "adv"
+    },
+    {
+      "w": "toujours",
+      "a": "jamais",
+      "g": "adv"
+    },
+    {
+      "w": "dessus",
+      "a": "dessous",
+      "g": "adv"
+    },
+    {
+      "w": "le départ",
+      "a": "l'arrivée",
+      "g": "noun"
+    },
+    {
+      "w": "la question",
+      "a": "la réponse",
+      "g": "noun"
+    },
+    {
+      "w": "dedans",
+      "a": "dehors",
+      "g": "adv"
+    },
+    {
+      "w": "près",
+      "a": "loin",
+      "g": "adv"
+    }
+  ],
+  "synonyms": [
+    {
+      "w": "content",
+      "a": "heureux",
+      "g": "adj"
+    },
+    {
+      "w": "joli",
+      "a": "beau",
+      "g": "adj"
+    },
+    {
+      "w": "malin",
+      "a": "rusé",
+      "g": "adj"
+    },
+    {
+      "w": "triste",
+      "a": "malheureux",
+      "g": "adj"
+    },
+    {
+      "w": "gentil",
+      "a": "aimable",
+      "g": "adj"
+    },
+    {
+      "w": "effrayé",
+      "a": "apeuré",
+      "g": "adj"
+    },
+    {
+      "w": "commencer",
+      "a": "débuter",
+      "g": "verb"
+    },
+    {
+      "w": "finir",
+      "a": "terminer",
+      "g": "verb"
+    },
+    {
+      "w": "regarder",
+      "a": "observer",
+      "g": "verb"
+    },
+    {
+      "w": "casser",
+      "a": "briser",
+      "g": "verb"
+    },
+    {
+      "w": "crier",
+      "a": "hurler",
+      "g": "verb"
+    },
+    {
+      "w": "un vélo",
+      "a": "une bicyclette",
+      "g": "noun"
+    },
+    {
+      "w": "une voiture",
+      "a": "une automobile",
+      "g": "noun"
+    },
+    {
+      "w": "un chemin",
+      "a": "un sentier",
+      "g": "noun"
+    },
+    {
+      "w": "un cadeau",
+      "a": "un présent",
+      "g": "noun"
+    }
+  ],
+  "categories": [
+    {
+      "name": "des animaux",
+      "words": [
+        "chat",
+        "lapin",
+        "vache",
+        "cheval",
+        "poule",
+        "mouton"
+      ]
+    },
+    {
+      "name": "des fruits",
+      "words": [
+        "pomme",
+        "poire",
+        "banane",
+        "cerise",
+        "fraise",
+        "abricot"
+      ]
+    },
+    {
+      "name": "des vêtements",
+      "words": [
+        "pantalon",
+        "robe",
+        "chemise",
+        "manteau",
+        "jupe",
+        "écharpe"
+      ]
+    },
+    {
+      "name": "des outils",
+      "words": [
+        "marteau",
+        "scie",
+        "tournevis",
+        "pince",
+        "pelle"
+      ]
+    },
+    {
+      "name": "des instruments de musique",
+      "words": [
+        "guitare",
+        "piano",
+        "violon",
+        "flûte",
+        "tambour"
+      ]
+    },
+    {
+      "name": "des légumes",
+      "words": [
+        "carotte",
+        "poireau",
+        "navet",
+        "haricot",
+        "radis"
+      ]
+    },
+    {
+      "name": "des meubles",
+      "words": [
+        "table",
+        "chaise",
+        "armoire",
+        "lit",
+        "canapé"
+      ]
+    },
+    {
+      "name": "des moyens de transport",
+      "words": [
+        "voiture",
+        "train",
+        "avion",
+        "bateau",
+        "vélo"
+      ]
+    }
+  ],
+  "alphabetWords": [
+    "abeille",
+    "arbre",
+    "avion",
+    "ballon",
+    "bateau",
+    "biscuit",
+    "bonnet",
+    "cadeau",
+    "camion",
+    "carotte",
+    "chat",
+    "citron",
+    "domino",
+    "dragon",
+    "dune",
+    "école",
+    "étoile",
+    "fusée",
+    "fleur",
+    "forêt",
+    "gâteau",
+    "girafe",
+    "gomme",
+    "hibou",
+    "image",
+    "jardin",
+    "jouet",
+    "kiwi",
+    "lapin",
+    "lune",
+    "loup",
+    "maison",
+    "moto",
+    "mouton",
+    "nuage",
+    "orange",
+    "ours",
+    "panda",
+    "pirate",
+    "poisson",
+    "pomme",
+    "quai",
+    "radis",
+    "renard",
+    "robot",
+    "salade",
+    "soleil",
+    "sucre",
+    "tigre",
+    "tomate",
+    "tortue",
+    "usine",
+    "vache",
+    "vélo",
+    "violon",
+    "wagon",
+    "yaourt",
+    "zèbre"
+  ]
+}
