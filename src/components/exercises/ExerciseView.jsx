@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { Delete, Lightbulb, Volume2, Check, RotateCcw } from 'lucide-preact';
 import { checkAnswer, feedbackFor, solutionText, MAX_TRIES } from '../../engines/exerciseEngine.js';
 import { ExerciseVisual } from './visuals.jsx';
+import { SpellingInput } from './Dictation.jsx';
 import { Button, MascotFace } from '../ui/index.jsx';
 import { speak, speechAvailable } from '../../services/speech.js';
 import { sounds, buzz } from '../../services/sound.js';
@@ -114,11 +115,12 @@ function OrderInput({ ex, response, setResponse, done }) {
   );
 }
 
-const INPUTS = { choice: ChoiceInput, number: NumberInput, tokens: TokensInput, order: OrderInput };
+const INPUTS = { choice: ChoiceInput, number: NumberInput, tokens: TokensInput, order: OrderInput, spelling: SpellingInput };
 
 const isComplete = (ex, r) => {
   if (!r) return false;
   if (ex.type === 'order') return r.order?.length === ex.items.length;
+  if (ex.type === 'spelling') return [...(r.text ?? '')].length === [...ex.word].length;
   return true;
 };
 
@@ -158,7 +160,7 @@ export function ExerciseView({ exercise: ex, mode = 'training', tts = true, onAn
     if (fb.retry) sounds.tryAgain();
     else if (!evaluation) sounds.solution();
     if (ex.type === 'choice') setWrongIds((w) => [...w, response.optionId]);
-    if (fb.retry && ex.type !== 'choice' && ex.type !== 'tokens') setResponse(null);
+    if (fb.retry && !['choice', 'tokens', 'spelling'].includes(ex.type)) setResponse(null);
   };
 
   // Fête la réussite : plus grande si elle est obtenue du premier coup, sans aide.
@@ -178,7 +180,7 @@ export function ExerciseView({ exercise: ex, mode = 'training', tts = true, onAn
   };
 
   const finish = () => {
-    onAnswered({ correct, firstTry: correct && tries === 1, tries, hintUsed, given: firstGiven, prompt: ex.prompt ?? ex.instruction });
+    onAnswered({ correct, firstTry: correct && tries === 1, tries, hintUsed, given: firstGiven, prompt: ex.type === 'spelling' ? `Dictée : ${ex.word}` : ex.prompt ?? ex.instruction });
   };
 
   const Input = INPUTS[ex.type];
@@ -186,7 +188,7 @@ export function ExerciseView({ exercise: ex, mode = 'training', tts = true, onAn
     <div class="exercise">
       <div class="exercise__instruction">
         <span>{ex.instruction}</span>
-        {canSpeak && (
+        {canSpeak && ex.type !== 'spelling' && (
           <button type="button" class="icon-btn" aria-label="Écouter la consigne" onClick={() => speak(`${ex.instruction} ${ex.speak ?? ex.prompt ?? ''}`)}>
             <Volume2 size={26} />
           </button>
@@ -195,7 +197,7 @@ export function ExerciseView({ exercise: ex, mode = 'training', tts = true, onAn
       {ex.text && <div class="exercise__text">{ex.text}</div>}
       {ex.prompt && <div class={`exercise__prompt ${ex.prompt.length > 40 ? 'exercise__prompt--text' : ''}`}>{ex.prompt}</div>}
       <ExerciseVisual visual={ex.visual} />
-      <Input ex={ex} response={response} setResponse={setResponse} done={done} wrongIds={wrongIds} />
+      <Input ex={ex} response={response} setResponse={setResponse} done={done} wrongIds={wrongIds} tries={tries} onHint={() => setHintUsed(true)} />
 
       {showHint && !done && (
         <div class="feedback feedback--info"><span><Lightbulb size={20} aria-hidden="true" /> {ex.hint}</span></div>
@@ -241,5 +243,6 @@ function describe(ex, r) {
   if (ex.type === 'number') return r.value;
   if (ex.type === 'tokens') return r.tokenIndexes.map((i) => ex.tokens[i]).join(' ');
   if (ex.type === 'order') return r.order.map((id) => ex.items.find((it) => it.id === id)?.label).join(', ');
+  if (ex.type === 'spelling') return r.text;
   return '';
 }

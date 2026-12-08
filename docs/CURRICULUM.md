@@ -4,7 +4,7 @@ Fichiers : `src/data/curriculum/2026-2027/ce1/` (`manifest.json`, `french.json`,
 
 | Matière | Compétences | Interactives | Évaluation parentale seule |
 |---|---|---|---|
-| Français | 20 | 15 | 5 (lecture à voix haute, dictée, copie, production d'écrit, oral) |
+| Français | 20 | 16 | 4 (lecture à voix haute, copie, production d'écrit, oral) — la dictée a aussi un mode papier |
 | Mathématiques | 21 | 21 | — (longueurs et figures ont aussi un mode manuel) |
 | Questionner le monde, LV, EMC/EVAR, arts, EPS | 11 | 0 | 11 |
 

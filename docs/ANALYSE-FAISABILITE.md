@@ -34,7 +34,7 @@ Sources : BO n°41 du 31-10-2024 ; Éduscol « Enseigner au cycle 2 » ; repère
 | 6 | « 150 questions éditoriales vérifiées » : vérifiées par qui ? | Corpus marqué `to_verify` + liste de contrôle (PEDAGOGICAL-VALIDATION.md). La validation est humaine |
 | 7 | Évaluation diagnostique proposée à l'accueil mais classée P1 | Reportée. La première mission sert de découverte (niveau 1, sans enjeu) |
 | 8 | Synthèse vocale « voix locales uniquement » | Seules les voix françaises `localService` sont utilisées. Sans voix locale, le bouton est masqué |
-| 9 | Dictée audio | Dépend des voix locales, peu fiables sur Android : dictée en **évaluation parentale** (papier) en v0.1 |
+| 9 | Dictée audio | v0.2 : dictée interactive (voix locale + phrase de contexte, une case par lettre, clavier avec accents, correction lettre par lettre). Sans voix française, le mot s'affiche 4 s puis se cache (copie différée). Mots de la semaine saisis par le parent |
 | 10 | Écriture cursive, lecture à voix haute, oral | Non évaluables automatiquement de façon fiable : **évaluation parentale** |
 | 11 | Glisser-déposer + alternative tactile | Tout est en sélection tactile (rangements compris) : une seule interaction à maintenir |
 | 12 | « Isolation » GitHub Pages | Toutes les apps Pages d'un compte partagent l'origine `neliville.github.io`, donc le même stockage navigateur. Ne pas héberger d'autre application non maîtrisée sur ce compte, ou passer à un sous-domaine dédié |
@@ -56,7 +56,7 @@ Sources : BO n°41 du 31-10-2024 ; Éduscol « Enseigner au cycle 2 » ; repère
 | Sauvegarde : export/import JSON validé et transactionnel, CSV Excel, stockage persistant, rappel, suppression | ✅ |
 | Tests : 73 tests unitaires (dont 250 graines × 3 niveaux par générateur), 1 test de bout en bout (profil → mission → reprise → parent → mode avion) | ✅ |
 | CI/CD GitHub Actions → Pages | ✅ |
-| Évaluation diagnostique, dictée audio, bilans hebdo automatiques, plusieurs profils, horloge à manipuler, exercices interactifs des autres matières | ⏭️ phase 5 |
+| Évaluation diagnostique, bilans hebdo automatiques, plusieurs profils, horloge à manipuler, exercices interactifs des autres matières | ⏭️ phase 5 |
 
 Mesures : JavaScript initial ≈ 77 Ko compressés (objectif < 150 Ko). L'espace parent est chargé à la demande. Le précache fait environ 380 Ko. Les scores Lighthouse restent à mesurer sur un vrai téléphone Android.
 

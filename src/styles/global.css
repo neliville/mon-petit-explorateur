@@ -186,6 +186,22 @@ tr.clickable:hover { background: #f7f7fd; }
 .notice { background: var(--c-retry-bg); color: #5c3d00; border-radius: var(--radius-sm); padding: 12px 14px; font-size: 15px; }
 .pin { display: flex; gap: 10px; justify-content: center; font-size: 32px; letter-spacing: 6px; min-height: 48px; }
 
+/* ---------- Dictée ---------- */
+.letter-boxes { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; }
+.letter-boxes__det { font-size: 26px; font-weight: 700; margin-right: 6px; }
+.letter-box { width: min(40px, calc((100vw - 90px) / var(--n, 8) - 6px)); height: 52px; border-radius: 10px; border: 3px solid var(--c-border); background: var(--c-surface); display: inline-grid; place-items: center;
+  font-size: 30px; font-weight: 800; padding: 0; color: var(--c-text); }
+.letter-box:disabled { opacity: 1; cursor: default; }
+.letter-box--current { border-color: var(--c-primary); box-shadow: 0 0 0 3px var(--c-info-bg); }
+.letter-box--ok { border-color: var(--c-success); background: var(--c-success-bg); }
+.letter-box--ko { border-color: #d9534f; background: #fde4e1; }
+.letter-keyboard { display: flex; flex-direction: column; gap: 8px; max-width: 460px; margin: 0 auto; width: 100%; }
+.letter-keyboard__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.letter-keyboard__accents { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; }
+.letter-keyboard button { min-height: 52px; border-radius: 12px; border: 2px solid var(--c-border); background: var(--c-surface); font-size: 24px; font-weight: 800; padding: 0; }
+.letter-keyboard__accents button { min-height: 48px; background: #f4f2ff; font-size: 22px; }
+.letter-keyboard__del { grid-column: span 2; display: grid; place-items: center; background: #f2f3f9 !important; }
+
 /* ---------- Effets de fête ---------- */
 .celebration-layer { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 50; }
 .rainbow-layer { position: fixed; left: 50%; top: 18%; transform: translateX(-50%); pointer-events: none; z-index: 49; animation: rainbow-fade 2.1s ease forwards; max-width: 92vw; }
@@ -203,7 +219,7 @@ tr.clickable:hover { background: #f7f7fd; }
 @keyframes wiggle { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
 .mascot-jump { animation: mascot-jump 0.8s ease; }
 @keyframes mascot-jump { 0%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-14px) rotate(-8deg); } 60% { transform: translateY(0) rotate(6deg); } }
-.option:active, .token:active, .numpad button:active { transform: scale(0.94); }
+.option:active, .token:active, .numpad button:active, .letter-keyboard button:active { transform: scale(0.94); }
 .option, .token, .numpad button { transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease; }
 .stars-count { display: inline-block; min-width: 2ch; }
 

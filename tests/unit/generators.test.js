@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { interactiveSkills, SKILLS } from '../../src/features/curriculum/curriculum.js';
 import { generateExercise, generateSeries, GENERATORS } from '../../src/generators/index.js';
-import { checkAnswer, solutionText } from '../../src/engines/exerciseEngine.js';
+import { checkAnswer, solutionText, letterMarks } from '../../src/engines/exerciseEngine.js';
+import { isDictationWord } from '../../src/generators/french.js';
+import { parseWords } from '../../src/pages/parent/Sessions.jsx';
 
 const SEEDS = 250;
 
@@ -11,6 +13,7 @@ function correctResponse(ex) {
     case 'number': return { value: String(ex.answer.value) };
     case 'tokens': return { tokenIndexes: [...ex.answer.tokenIndexes] };
     case 'order': return { order: [...ex.answer.order] };
+    case 'spelling': return { text: ex.answer.text };
   }
 }
 
@@ -36,7 +39,7 @@ describe.each(interactiveSkills().map((s) => [s.id, s]))('générateur %s', (_id
     for (const d of [1, 2, 3]) {
       for (let seed = 0; seed < SEEDS; seed++) {
         const ex = generateExercise(skill, d, seed);
-        expect(['choice', 'number', 'tokens', 'order']).toContain(ex.type);
+        expect(['choice', 'number', 'tokens', 'order', 'spelling']).toContain(ex.type);
         expect(ex.instruction).toBeTruthy();
         expect(ex.explanation).toBeTruthy();
         expect(ex.hint).toBeTruthy();
@@ -56,6 +59,10 @@ describe.each(interactiveSkills().map((s) => [s.id, s]))('générateur %s', (_id
         if (ex.type === 'tokens') {
           expect(ex.answer.tokenIndexes.length).toBeGreaterThan(0);
           for (const i of ex.answer.tokenIndexes) expect(ex.tokens[i]).toBeTruthy();
+        }
+        if (ex.type === 'spelling') {
+          expect(isDictationWord(ex.word)).toBe(true);
+          expect(ex.speak).toContain(ex.word);
         }
         if (ex.type === 'order') {
           expect([...ex.answer.order].sort()).toEqual(ex.items.map((i) => i.id).sort());
@@ -112,5 +119,36 @@ describe('séries', () => {
     const skill = interactiveSkills().find((s) => s.generator === 'addition');
     const series = generateSeries(skill, 2, 8, 'x');
     expect(new Set(series.map((e) => e.key)).size).toBe(8);
+  });
+});
+
+describe('dictée', () => {
+  const skill = interactiveSkills().find((s) => s.generator === 'corpus:dictation');
+  it('choisit des mots du niveau demandé', () => {
+    for (let i = 0; i < 100; i++) {
+      const ex = generateExercise(skill, 1, i);
+      expect(ex.word.length).toBeLessThanOrEqual(8);
+    }
+  });
+  it('utilise les mots de la semaine du parent', () => {
+    const ctx = { customWords: [{ w: 'verre', s: "Je bois un verre d'eau." }], customOnly: true };
+    for (let i = 0; i < 20; i++) {
+      const ex = generateExercise(skill, 2, i, ctx);
+      expect(ex.word).toBe('verre');
+      expect(ex.speak).toContain("Je bois un verre d'eau.");
+    }
+  });
+  it('corrige strictement, accents compris, et marque les lettres', () => {
+    const ex = generateExercise(skill, 3, 1, { customWords: [{ w: 'éléphant' }], customOnly: true });
+    expect(checkAnswer(ex, { text: 'éléphant' })).toBe(true);
+    expect(checkAnswer(ex, { text: 'ÉLÉPHANT' })).toBe(true);
+    expect(checkAnswer(ex, { text: 'elephant' })).toBe(false);
+    expect(letterMarks('elefant', 'éléphant')).toEqual([false, true, false, false, false, false, false]);
+    expect(letterMarks('maisom', 'maison')).toEqual([true, true, true, true, true, false]);
+  });
+  it('analyse la liste saisie par le parent', () => {
+    const { words, invalid } = parseWords('maison\nvert | Le feu est vert.\npomme de terre\naujourd\'hui\n');
+    expect(words).toEqual([{ w: 'maison', s: null }, { w: 'vert', s: 'Le feu est vert.' }]);
+    expect(invalid).toHaveLength(2);
   });
 });

@@ -1,9 +1,10 @@
 import { useState } from 'preact/hooks';
 import { Trash2 } from 'lucide-preact';
-import { useProfile } from '../../app/context.js';
+import { useProfile, useReloadProfile } from '../../app/context.js';
 import { useAssignments, useSessions } from '../../hooks/useProfileData.js';
 import { interactiveSkills, SKILL_BY_ID, SUBJECT_LABELS, DOMAIN_LABELS } from '../../features/curriculum/curriculum.js';
-import { createAssignment, deleteAssignment } from '../../database/repositories.js';
+import { createAssignment, deleteAssignment, updateProfile } from '../../database/repositories.js';
+import { isDictationWord } from '../../generators/french.js';
 import { formatDayFr, formatDuration } from '../../utils/dates.js';
 import { Button } from '../../components/ui/index.jsx';
 
@@ -21,6 +22,7 @@ export function Sessions() {
   const [title, setTitle] = useState('');
   const [msg, setMsg] = useState('');
   if (!assignments || !sessions) return <p>Chargement…</p>;
+
 
   const skills = interactiveSkills().filter((s) => s.subject === subject);
   const toggle = (id) => setSelected(selected.includes(id) ? selected.filter((x) => x !== id) : [...selected, id]);
@@ -46,6 +48,7 @@ export function Sessions() {
   return (
     <>
       <h1>Séances</h1>
+      <WeeklyWords />
       <form class="card stack" onSubmit={create}>
         <h2>Créer une séance</h2>
         <div class="row">
@@ -126,5 +129,70 @@ export function Sessions() {
         )}
       </div>
     </>
+  );
+}
+
+const DICTATION_SKILL = 'CE1-FR-ORT-004';
+
+/** Parse « mot » ou « mot | phrase de contexte », une entrée par ligne. */
+export function parseWords(text) {
+  const words = [];
+  const invalid = [];
+  for (const line of text.split('\n').map((l) => l.trim()).filter(Boolean)) {
+    const [w, ...rest] = line.split('|');
+    const word = w.trim().normalize('NFC').toLowerCase();
+    if (isDictationWord(word)) words.push({ w: word, s: rest.join('|').trim() || null });
+    else invalid.push(line);
+  }
+  return { words, invalid };
+}
+
+function WeeklyWords() {
+  const profile = useProfile();
+  const reload = useReloadProfile();
+  const initial = (profile.dictationWords ?? []).map((x) => (x.s ? `${x.w} | ${x.s}` : x.w)).join('\n');
+  const [text, setText] = useState(initial);
+  const [msg, setMsg] = useState('');
+  const { words, invalid } = parseWords(text);
+
+  const save = async () => {
+    await updateProfile(profile.id, { dictationWords: words });
+    reload();
+    setMsg(`${words.length} mot(s) enregistré(s). Ils seront aussi proposés dans les dictées des missions.`);
+  };
+  const prepare = async () => {
+    await updateProfile(profile.id, { dictationWords: words });
+    await createAssignment({
+      profileId: profile.id,
+      title: 'Dictée des mots de la semaine',
+      skillIds: [DICTATION_SKILL],
+      count: Math.min(15, words.length),
+      difficulty: 'auto',
+      mode: 'training',
+      customWordsOnly: true,
+    });
+    reload();
+    setMsg("Dictée préparée : elle apparaît sur l'accueil de l'enfant.");
+  };
+
+  return (
+    <div class="card stack">
+      <h2>Mots de la semaine (dictée)</h2>
+      <p class="small muted">
+        Un mot par ligne, sans article. Ajoutez une phrase après « | » pour aider à distinguer les mots qui se prononcent pareil.
+        Exemple : <code>vert | Le feu est vert.</code>
+      </p>
+      <label class="field">Liste de mots
+        <textarea rows={6} value={text} onInput={(e) => { setText(e.currentTarget.value); setMsg(''); }} placeholder={'maison\nverre | Je bois un verre d\'eau.\ntoujours'} />
+      </label>
+      {invalid.length > 0 && (
+        <p class="notice">Ignoré(s) : {invalid.join(', ')} — un seul mot par ligne, lettres uniquement (pas d'espace, de tiret ni d'apostrophe).</p>
+      )}
+      <div class="row">
+        <Button size="small" onClick={save}>Enregistrer la liste</Button>
+        <Button size="small" variant="primary" disabled={!words.length} onClick={prepare}>Préparer une dictée de ces mots</Button>
+        {msg && <span role="status" class="small">{msg}</span>}
+      </div>
+    </div>
   );
 }

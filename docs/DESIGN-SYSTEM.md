@@ -26,3 +26,7 @@ Toutes les paires texte/fond utilisées dépassent 4,5:1. Un état n'est jamais 
 - **Fin de mission :** fanfare, pluie de confettis et compteur d'étoiles qui monte.
 - **Mise en œuvre :** `src/services/sound.js` (Web Audio, sons synthétisés, aucun fichier) et `src/services/celebration.js` (canvas et SVG, aucune dépendance). Le calque d'effets n'intercepte jamais les touchers (`pointer-events: none`).
 - **Réglages :** sons et animations peuvent être coupés séparément (espace parent), et le son depuis la séance. Les animations sont automatiquement désactivées si `prefers-reduced-motion` est actif.
+
+## Dictée
+
+Une case par lettre (la longueur du mot est visible, comme dans les fiches de dictée à trous) et un clavier alphabétique de 7 colonnes (l'enfant connaît l'ordre alphabétique, pas encore l'AZERTY), avec une rangée d'accents. Les touches font 52 px de haut : légèrement sous les 56 px recommandés, compromis nécessaire pour tenir 26 lettres sur un téléphone. Après un essai raté, les lettres justes sont en vert et les fausses en rouge. Toucher une case rouge efface à partir de cette case.

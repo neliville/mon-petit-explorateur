@@ -16,9 +16,21 @@ export function checkAnswer(exercise, response) {
       return Array.isArray(response.tokenIndexes) && sameSet(response.tokenIndexes, exercise.answer.tokenIndexes);
     case 'order':
       return Array.isArray(response.order) && response.order.join(',') === exercise.answer.order.join(',');
+    case 'spelling':
+      return normalizeWord(response.text) === normalizeWord(exercise.answer.text);
     default:
       return false;
   }
+}
+
+/** Normalisation d'une saisie : Unicode NFC, minuscules, sans espaces. Les accents comptent. */
+export const normalizeWord = (s) => String(s ?? '').normalize('NFC').toLowerCase().replace(/\s/g, '');
+
+/** Pour chaque lettre saisie : true si elle est à la bonne place. */
+export function letterMarks(typed, word) {
+  const t = [...normalizeWord(typed)];
+  const w = [...normalizeWord(word)];
+  return t.map((ch, i) => ch === w[i]);
 }
 
 /** Texte lisible de la bonne réponse (affiché après deux essais). */
@@ -32,6 +44,8 @@ export function solutionText(exercise) {
       return exercise.answer.tokenIndexes.map((i) => exercise.tokens[i].replace(/[.,!?]/g, '')).join(' ');
     case 'order':
       return exercise.answer.order.map((id) => exercise.items.find((it) => it.id === id).label).join(' → ');
+    case 'spelling':
+      return exercise.answer.text;
     default:
       return '';
   }

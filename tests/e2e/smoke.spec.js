@@ -8,7 +8,12 @@ async function answerCurrent(page) {
     const pad = page.getByRole('group', { name: 'Pavé numérique' });
     const options = page.getByRole('group', { name: 'Réponses possibles' });
     const tokens = page.getByRole('group', { name: 'Mots de la phrase' });
-    if (await pad.isVisible()) {
+    const keyboard = page.getByRole('group', { name: 'Clavier' });
+    if (await keyboard.isVisible()) {
+      const n = await page.locator('.letter-box').count();
+      const typed = await page.locator('.letter-box:not(:empty)').count();
+      for (let k = typed; k < n; k++) await keyboard.getByRole('button', { name: 'a', exact: true }).click();
+    } else if (await pad.isVisible()) {
       await pad.getByRole('button', { name: '1', exact: true }).click();
     } else if (await options.isVisible()) {
       await options.locator('button:not([disabled])').first().click();
@@ -89,4 +94,43 @@ test('parcours complet : profil, mission, persistance, espace parent, hors conne
   await page.reload();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Lina');
   await context.setOffline(false);
+});
+
+test('dictée des mots de la semaine préparée par le parent', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Commencer' }).click();
+  await page.getByLabel('Ton prénom ou un surnom').fill('Lina');
+  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Suivant' }).click();
+  await page.getByRole('button', { name: 'Découvrir mon aventure' }).click();
+
+  // Parent : saisir les mots et préparer la dictée
+  await page.getByRole('button', { name: 'Espace parent' }).click();
+  const label = await page.locator('label.field').first().innerText();
+  const [, a, b] = label.match(/(\d+) × (\d+)/);
+  await page.locator('label.field input').fill(String(Number(a) * Number(b)));
+  await page.getByRole('button', { name: 'Entrer' }).click();
+  await page.getByRole('link', { name: 'Séances' }).click();
+  await page.getByLabel('Liste de mots').fill('lapin | Le lapin mange une carotte.');
+  await page.getByRole('button', { name: 'Préparer une dictée de ces mots' }).click();
+  await expect(page.getByText('Dictée préparée')).toBeVisible();
+  await page.getByRole('button', { name: 'Espace enfant' }).click();
+
+  // Enfant : la dictée apparaît sur l'accueil
+  await page.locator('.card', { hasText: 'Dictée des mots de la semaine' }).getByRole('button', { name: 'Commencer' }).click();
+  const keyboard = page.getByRole('group', { name: 'Clavier' });
+  await expect(keyboard).toBeVisible();
+  await expect(page.locator('.letter-box')).toHaveCount(5);
+  await expect(page.getByText('· 1/1')).toBeVisible();
+  // Sans voix française (navigateur de test), le mot s'affiche puis se cache
+  await expect(page.getByRole('button', { name: /Revoir le mot/ })).toBeVisible();
+
+  const type = async (word) => { for (const ch of word) await keyboard.getByRole('button', { name: ch, exact: true }).click(); };
+  await type('lapim');
+  await page.getByRole('button', { name: /Valider/ }).click();
+  await expect(page.locator('.letter-box--ko')).toHaveCount(1);
+  await page.screenshot({ path: 'test-results/06-dictee.png', fullPage: true });
+  await page.locator('.letter-box--ko').click();
+  await type('n');
+  await page.getByRole('button', { name: /Valider/ }).click();
+  await expect(page.getByText(/Tu as réussi|y es arrivé/)).toBeVisible();
 });

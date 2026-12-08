@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import corpus from '../../src/data/corpus/french.json';
+import { isDictationWord } from '../../src/generators/french.js';
 
 describe('corpus de français', () => {
   it('phrases : sujet et verbe valides et disjoints', () => {
@@ -44,5 +45,15 @@ describe('corpus de français', () => {
   });
   it('mots de l\'ordre alphabétique : uniques', () => {
     expect(new Set(corpus.alphabetWords).size).toBe(corpus.alphabetWords.length);
+  });
+  it('dictée : mots valides, uniques, présents dans leur phrase, 3 niveaux', () => {
+    const words = corpus.dictation.map((x) => x.w);
+    expect(new Set(words).size).toBe(words.length);
+    for (const x of corpus.dictation) {
+      expect(isDictationWord(x.w), x.w).toBe(true);
+      expect(x.s.toLowerCase(), x.w).toContain(x.w);
+      expect([1, 2, 3]).toContain(x.d);
+    }
+    for (const d of [1, 2, 3]) expect(corpus.dictation.filter((x) => x.d === d).length).toBeGreaterThanOrEqual(10);
   });
 });

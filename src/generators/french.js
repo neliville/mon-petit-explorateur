@@ -266,3 +266,35 @@ export function alphabetical(rng, difficulty) {
     key: `alpha-${words.join('-')}`,
   };
 }
+
+/** Mot valide pour la dictée : lettres (accents compris), sans espace ni tiret, 2 à 14 lettres. */
+export const isDictationWord = (w) => /^[a-zàâäçéèêëîïôöùûüœ]{2,14}$/u.test(String(w ?? '').normalize('NFC').toLowerCase());
+
+/**
+ * Dictée de mots : l'application lit le mot (et une phrase de contexte), l'enfant le saisit lettre par lettre.
+ * ctx.customWords : mots de la semaine saisis par le parent [{ w, s? }] ; ctx.customOnly : uniquement ceux-là.
+ */
+export function dictation(rng, difficulty, ctx = {}) {
+  const custom = (ctx.customWords ?? []).filter((x) => isDictationWord(x.w));
+  let it;
+  if (custom.length && (ctx.customOnly || rng.bool(0.6))) {
+    const c = rng.pick(custom);
+    it = { w: c.w.normalize('NFC').toLowerCase(), det: null, s: c.s || null, custom: true };
+  } else {
+    it = pickByDifficulty(rng, corpus.dictation, difficulty);
+  }
+  const shown = it.det ? `${it.det} ${it.w}` : it.w;
+  const speakText = it.s ? `${shown}. ${it.s} ${shown}.` : `${shown}. ${shown}.`;
+  return {
+    type: 'spelling',
+    instruction: 'Écoute bien et écris le mot.',
+    word: it.w,
+    det: it.det,
+    sentence: it.s,
+    answer: { text: it.w },
+    speak: speakText,
+    hint: `Le mot a ${it.w.length} lettres. Dis-le doucement et écoute chaque son.`,
+    explanation: `On écrit « ${it.w} » : ${[...it.w].join('-')}.`,
+    key: `dict-${it.w}`,
+  };
+}

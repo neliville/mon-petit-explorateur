@@ -131,8 +131,8 @@ export async function setManualState(profileId, skillId, manualState, note) {
 export const addManualAssessment = (entry) =>
   db.manualAssessments.add({ ...entry, source: 'offline', createdAt: new Date().toISOString() });
 
-export async function createAssignment({ profileId, title, skillIds, count, difficulty, mode }) {
-  const assignment = { id: uid(), profileId, title, skillIds, count, difficulty, mode, status: 'todo', createdAt: new Date().toISOString() };
+export async function createAssignment({ profileId, title, skillIds, count, difficulty, mode, customWordsOnly = false }) {
+  const assignment = { id: uid(), profileId, title, skillIds, count, difficulty, mode, customWordsOnly, status: 'todo', createdAt: new Date().toISOString() };
   await db.assignments.add(assignment);
   return assignment;
 }

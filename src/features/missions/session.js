@@ -18,7 +18,7 @@ export function prepareNext(draft) {
   const prevDifficulty = draft.difficulties?.[bi] ?? block.difficulty;
   const difficulty = draft.mode === 'evaluation' ? block.difficulty : adaptDifficulty(prevDifficulty, blockResults);
   const recentKeys = draft.items.slice(-8).map((i) => i.key);
-  const [ex] = generateSeries(skill, difficulty, 1, `${draft.sessionId}-${draft.items.length}`, recentKeys);
+  const [ex] = generateSeries(skill, difficulty, 1, `${draft.sessionId}-${draft.items.length}`, recentKeys, draft.ctx ?? {});
   return {
     ...draft,
     blockIndex: bi,
@@ -30,12 +30,15 @@ export function prepareNext(draft) {
 export function currentExercise(draft) {
   const item = draft.items[draft.results.length];
   if (!item) return null;
-  return generateExercise(SKILL_BY_ID[item.skillId], item.difficulty, item.seed);
+  return generateExercise(SKILL_BY_ID[item.skillId], item.difficulty, item.seed, draft.ctx ?? {});
 }
 
 export const totalQuestions = (draft) => draft.plan.reduce((s, b) => s + b.count, 0);
 
-export async function launchSession(profile, { type, plan, mode = 'training', title, assignmentId = null }) {
+/** Contexte de génération propre au profil (mots de la semaine pour la dictée). */
+export const sessionCtx = (profile, extra = {}) => ({ customWords: profile.dictationWords ?? [], ...extra });
+
+export async function launchSession(profile, { type, plan, mode = 'training', title, assignmentId = null, ctx = sessionCtx(profile) }) {
   const session = await startSession({ profileId: profile.id, type, plan, mode, assignmentId });
   const draft = prepareNext({
     profileId: profile.id,
@@ -45,6 +48,7 @@ export async function launchSession(profile, { type, plan, mode = 'training', ti
     title,
     assignmentId,
     plan,
+    ctx,
     blockIndex: 0,
     items: [],
     results: [],

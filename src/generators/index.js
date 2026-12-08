@@ -40,6 +40,7 @@ export const GENERATORS = {
   'corpus:synonym': fr.synonym,
   'corpus:category': fr.category,
   alphabetical: fr.alphabetical,
+  'corpus:dictation': fr.dictation,
 };
 
 /**
@@ -47,22 +48,23 @@ export const GENERATORS = {
  * @param {object} skill compétence du référentiel (doit avoir un "generator")
  * @param {number} difficulty 1 à 3
  * @param {number|string} seed graine déterministe
+ * @param {object} [ctx] contexte de séance (ex. mots de la semaine pour la dictée)
  */
-export function generateExercise(skill, difficulty, seed) {
+export function generateExercise(skill, difficulty, seed, ctx = {}) {
   const gen = GENERATORS[skill.generator];
   if (!gen) throw new Error(`Générateur inconnu : ${skill.generator}`);
   const d = Math.min(3, Math.max(1, difficulty));
-  const ex = gen(createRng(`${skill.id}:${d}:${seed}`), d);
+  const ex = gen(createRng(`${skill.id}:${d}:${seed}`), d, ctx);
   return { ...ex, id: `${skill.id}#${d}#${seed}`, skillId: skill.id, difficulty: d, seed };
 }
 
 /** Génère n exercices en évitant les répétitions immédiates (même "key"). */
-export function generateSeries(skill, difficulty, count, baseSeed, recentKeys = []) {
+export function generateSeries(skill, difficulty, count, baseSeed, recentKeys = [], ctx = {}) {
   const out = [];
   const seen = new Set(recentKeys);
   let attempt = 0;
   while (out.length < count && attempt < count * 15) {
-    const ex = generateExercise(skill, difficulty, `${baseSeed}-${attempt}`);
+    const ex = generateExercise(skill, difficulty, `${baseSeed}-${attempt}`, ctx);
     attempt++;
     if (seen.has(ex.key) && attempt < count * 10) continue;
     seen.add(ex.key);

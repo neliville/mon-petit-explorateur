@@ -5,7 +5,7 @@ import { navigate } from '../../app/router.js';
 import { useMastery, useReviews, useSessions, useDraft, useAssignments, useAttempts } from '../../hooks/useProfileData.js';
 import { buildMission } from '../../engines/missionEngine.js';
 import { interactiveSkills, SKILL_BY_ID, WORLDS } from '../../features/curriculum/curriculum.js';
-import { launchSession, assignmentPlan, totalQuestions } from '../../features/missions/session.js';
+import { launchSession, assignmentPlan, totalQuestions, sessionCtx } from '../../features/missions/session.js';
 import { toDay, addDays } from '../../utils/dates.js';
 import { Avatar, Button, IconButton, Mascot, WorldIcon } from '../../components/ui/index.jsx';
 
@@ -98,7 +98,7 @@ export function Home() {
         <div key={a.id} class="card stack">
           <h3>Séance préparée pour toi : {a.title}</h3>
           <p class="small muted">{a.count} questions{a.mode === 'evaluation' ? ' · petit bilan' : ''}</p>
-          <Button onClick={() => launchSession(profile, { type: 'assignment', plan: assignmentPlan(a, mastery), mode: a.mode, title: a.title, assignmentId: a.id })}>
+          <Button onClick={() => launchSession(profile, { type: 'assignment', plan: assignmentPlan(a, mastery), mode: a.mode, title: a.title, assignmentId: a.id, ctx: sessionCtx(profile, { customOnly: Boolean(a.customWordsOnly) }) })}>
             <Play size={20} /> Commencer
           </Button>
         </div>

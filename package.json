@@ -1,6 +1,6 @@
 {
   "name": "mon-petit-explorateur",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Compagnon d'apprentissage CE1 — PWA local-first",
   "scripts": {
     "dev": "vite",

@@ -1436,5 +1436,277 @@
     "wagon",
     "yaourt",
     "zèbre"
+  ],
+  "dictation": [
+    {
+      "w": "lune",
+      "det": "la",
+      "s": "La lune brille dans le ciel.",
+      "d": 1
+    },
+    {
+      "w": "vélo",
+      "det": "un",
+      "s": "Je roule à vélo.",
+      "d": 1
+    },
+    {
+      "w": "moto",
+      "det": "une",
+      "s": "La moto fait du bruit.",
+      "d": 1
+    },
+    {
+      "w": "robe",
+      "det": "une",
+      "s": "Elle porte une robe rouge.",
+      "d": 1
+    },
+    {
+      "w": "salade",
+      "det": "une",
+      "s": "Maman prépare une salade.",
+      "d": 1
+    },
+    {
+      "w": "tomate",
+      "det": "une",
+      "s": "La tomate est bien mûre.",
+      "d": 1
+    },
+    {
+      "w": "piano",
+      "det": "un",
+      "s": "Mon frère joue du piano.",
+      "d": 1
+    },
+    {
+      "w": "domino",
+      "det": "un",
+      "s": "Je pose un domino sur la table.",
+      "d": 1
+    },
+    {
+      "w": "tulipe",
+      "det": "une",
+      "s": "La tulipe pousse au jardin.",
+      "d": 1
+    },
+    {
+      "w": "canari",
+      "det": "un",
+      "s": "Le canari chante dans sa cage.",
+      "d": 1
+    },
+    {
+      "w": "limace",
+      "det": "une",
+      "s": "Une limace mange la salade.",
+      "d": 1
+    },
+    {
+      "w": "farine",
+      "det": "la",
+      "s": "Il faut de la farine pour faire un gâteau.",
+      "d": 1
+    },
+    {
+      "w": "cabane",
+      "det": "une",
+      "s": "Nous construisons une cabane.",
+      "d": 1
+    },
+    {
+      "w": "pirate",
+      "det": "un",
+      "s": "Le pirate cherche un trésor.",
+      "d": 1
+    },
+    {
+      "w": "samedi",
+      "det": null,
+      "s": "Samedi, je vais au parc.",
+      "d": 1
+    },
+    {
+      "w": "maison",
+      "det": "une",
+      "s": "La maison a un toit rouge.",
+      "d": 2
+    },
+    {
+      "w": "poisson",
+      "det": "un",
+      "s": "Le poisson nage dans l'eau.",
+      "d": 2
+    },
+    {
+      "w": "chapeau",
+      "det": "un",
+      "s": "Papa met son chapeau.",
+      "d": 2
+    },
+    {
+      "w": "mouton",
+      "det": "un",
+      "s": "Le mouton a de la laine.",
+      "d": 2
+    },
+    {
+      "w": "jardin",
+      "det": "un",
+      "s": "Les fleurs poussent dans le jardin.",
+      "d": 2
+    },
+    {
+      "w": "lapin",
+      "det": "un",
+      "s": "Le lapin mange une carotte.",
+      "d": 2
+    },
+    {
+      "w": "bonbon",
+      "det": "un",
+      "s": "Je mange un bonbon.",
+      "d": 2
+    },
+    {
+      "w": "cadeau",
+      "det": "un",
+      "s": "J'ai reçu un beau cadeau.",
+      "d": 2
+    },
+    {
+      "w": "oiseau",
+      "det": "un",
+      "s": "L'oiseau chante sur la branche.",
+      "d": 2
+    },
+    {
+      "w": "poule",
+      "det": "une",
+      "s": "La poule pond un œuf.",
+      "d": 2
+    },
+    {
+      "w": "garçon",
+      "det": "un",
+      "s": "Le garçon joue au ballon.",
+      "d": 2
+    },
+    {
+      "w": "citron",
+      "det": "un",
+      "s": "Le citron est jaune.",
+      "d": 2
+    },
+    {
+      "w": "soleil",
+      "det": "le",
+      "s": "Le soleil brille.",
+      "d": 2
+    },
+    {
+      "w": "matin",
+      "det": "le",
+      "s": "Le matin, je prends mon petit déjeuner.",
+      "d": 2
+    },
+    {
+      "w": "roi",
+      "det": "le",
+      "s": "Le roi vit dans un château.",
+      "d": 2
+    },
+    {
+      "w": "toujours",
+      "det": null,
+      "s": "Je dis toujours merci.",
+      "d": 3
+    },
+    {
+      "w": "beaucoup",
+      "det": null,
+      "s": "J'aime beaucoup lire.",
+      "d": 3
+    },
+    {
+      "w": "maintenant",
+      "det": null,
+      "s": "Maintenant, on range les jouets.",
+      "d": 3
+    },
+    {
+      "w": "souvent",
+      "det": null,
+      "s": "Nous allons souvent à la piscine.",
+      "d": 3
+    },
+    {
+      "w": "dehors",
+      "det": null,
+      "s": "Les enfants jouent dehors.",
+      "d": 3
+    },
+    {
+      "w": "longtemps",
+      "det": null,
+      "s": "J'ai attendu longtemps.",
+      "d": 3
+    },
+    {
+      "w": "demain",
+      "det": null,
+      "s": "Demain, nous partons en vacances.",
+      "d": 3
+    },
+    {
+      "w": "enfant",
+      "det": "un",
+      "s": "Un enfant joue dans la cour.",
+      "d": 3
+    },
+    {
+      "w": "petit",
+      "det": null,
+      "s": "Mon chat est petit.",
+      "d": 3
+    },
+    {
+      "w": "grand",
+      "det": null,
+      "s": "Mon frère est grand.",
+      "d": 3
+    },
+    {
+      "w": "chocolat",
+      "det": "le",
+      "s": "J'aime le chocolat.",
+      "d": 3
+    },
+    {
+      "w": "printemps",
+      "det": "le",
+      "s": "Au printemps, les fleurs poussent.",
+      "d": 3
+    },
+    {
+      "w": "éléphant",
+      "det": "un",
+      "s": "L'éléphant a une longue trompe.",
+      "d": 3
+    },
+    {
+      "w": "chemin",
+      "det": "un",
+      "s": "Nous suivons le chemin.",
+      "d": 3
+    },
+    {
+      "w": "avec",
+      "det": null,
+      "s": "Je joue avec mon chien.",
+      "d": 3
+    }
   ]
 }
