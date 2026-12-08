@@ -186,6 +186,27 @@ tr.clickable:hover { background: #f7f7fd; }
 .notice { background: var(--c-retry-bg); color: #5c3d00; border-radius: var(--radius-sm); padding: 12px 14px; font-size: 15px; }
 .pin { display: flex; gap: 10px; justify-content: center; font-size: 32px; letter-spacing: 6px; min-height: 48px; }
 
+/* ---------- Effets de fête ---------- */
+.celebration-layer { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 50; }
+.rainbow-layer { position: fixed; left: 50%; top: 18%; transform: translateX(-50%); pointer-events: none; z-index: 49; animation: rainbow-fade 2.1s ease forwards; max-width: 92vw; }
+.rainbow-layer svg { width: min(370px, 92vw); height: auto; }
+.rainbow-layer path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: rainbow-draw 0.7s ease-out forwards; }
+.rainbow-cloud { animation: cloud-pop 0.5s ease-out both; transform-box: fill-box; transform-origin: center; }
+@keyframes rainbow-draw { to { stroke-dashoffset: 0; } }
+@keyframes rainbow-fade { 0%, 70% { opacity: 1; } 100% { opacity: 0; transform: translateX(-50%) translateY(-24px); } }
+@keyframes cloud-pop { 0% { transform: scale(0); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+.floating-star { position: fixed; transform: translate(-50%, -50%); font-size: 30px; font-weight: 800; color: #B07D00; pointer-events: none; z-index: 51; animation: star-float 1.2s ease-out forwards; text-shadow: 0 2px 0 #fff; }
+@keyframes star-float { 0% { opacity: 0; transform: translate(-50%, -20%) scale(0.6); } 20% { opacity: 1; transform: translate(-50%, -60%) scale(1.15); } 100% { opacity: 0; transform: translate(-50%, -260%) scale(1); } }
+.bounce { animation: bounce 0.6s cubic-bezier(.3,1.6,.5,1); }
+@keyframes bounce { 0% { transform: scale(1); } 30% { transform: scale(1.12) rotate(-2deg); } 55% { transform: scale(0.96) rotate(1deg); } 100% { transform: scale(1); } }
+.wiggle { animation: wiggle 0.45s ease; }
+@keyframes wiggle { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+.mascot-jump { animation: mascot-jump 0.8s ease; }
+@keyframes mascot-jump { 0%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-14px) rotate(-8deg); } 60% { transform: translateY(0) rotate(6deg); } }
+.option:active, .token:active, .numpad button:active { transform: scale(0.94); }
+.option, .token, .numpad button { transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease; }
+.stars-count { display: inline-block; min-width: 2ch; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

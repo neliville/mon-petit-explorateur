@@ -1,19 +1,21 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { Delete, Lightbulb, Volume2, Check, RotateCcw } from 'lucide-preact';
 import { checkAnswer, feedbackFor, solutionText, MAX_TRIES } from '../../engines/exerciseEngine.js';
 import { ExerciseVisual } from './visuals.jsx';
 import { Button, MascotFace } from '../ui/index.jsx';
 import { speak, speechAvailable } from '../../services/speech.js';
+import { sounds, buzz } from '../../services/sound.js';
+import { confetti, rainbow, floatingStar, centerOf } from '../../services/celebration.js';
 
 function ChoiceInput({ ex, response, setResponse, done, wrongIds }) {
   return (
     <div class="options" role="group" aria-label="Réponses possibles">
       {ex.options.map((o) => {
         const isAnswer = o.id === ex.answer.optionId;
-        const cls = ['option', done && isAnswer && 'option--correct', wrongIds.includes(o.id) && 'option--wrong'].filter(Boolean).join(' ');
+        const cls = ['option', done && isAnswer && 'option--correct', done && isAnswer && 'bounce', wrongIds.includes(o.id) && 'option--wrong wiggle'].filter(Boolean).join(' ');
         return (
           <button key={o.id} type="button" class={cls} aria-pressed={response?.optionId === o.id} disabled={done || wrongIds.includes(o.id)}
-            onClick={() => setResponse({ optionId: o.id })}>
+            onClick={() => { sounds.tap(); setResponse({ optionId: o.id }); }}>
             {o.label}
           </button>
         );
@@ -25,6 +27,7 @@ function ChoiceInput({ ex, response, setResponse, done, wrongIds }) {
 export function VirtualNumberPad({ value, onChange, disabled }) {
   const press = (k) => {
     if (disabled) return;
+    sounds.tap();
     if (k === 'del') onChange(value.slice(0, -1));
     else if (k === 'clear') onChange('');
     else if (value.length < 4) onChange(value + k);
@@ -64,6 +67,7 @@ function NumberInput({ ex, response, setResponse, done }) {
 function TokensInput({ ex, response, setResponse, done }) {
   const selected = response?.tokenIndexes ?? [];
   const toggle = (i) => {
+    sounds.tap();
     const next = selected.includes(i) ? selected.filter((x) => x !== i) : [...selected, i];
     setResponse(next.length ? { tokenIndexes: next } : null);
   };
@@ -82,8 +86,9 @@ function TokensInput({ ex, response, setResponse, done }) {
 function OrderInput({ ex, response, setResponse, done }) {
   const order = response?.order ?? [];
   const label = (id) => ex.items.find((it) => it.id === id).label;
-  const add = (id) => setResponse({ order: [...order, id] });
+  const add = (id) => { sounds.tap(); setResponse({ order: [...order, id] }); };
   const remove = (id) => {
+    sounds.tap();
     const next = order.filter((x) => x !== id);
     setResponse(next.length ? { order: next } : null);
   };
@@ -131,6 +136,7 @@ export function ExerciseView({ exercise: ex, mode = 'training', tts = true, onAn
   const [wrongIds, setWrongIds] = useState([]);
   const [canSpeak, setCanSpeak] = useState(false);
   const [firstGiven, setFirstGiven] = useState('');
+  const actionsRef = useRef(null);
   const done = Boolean(feedback?.done || correct);
   const evaluation = mode === 'evaluation';
 
@@ -144,12 +150,31 @@ export function ExerciseView({ exercise: ex, mode = 'training', tts = true, onAn
     if (ok) {
       setCorrect(true);
       setFeedback({ ...feedbackFor({ correct: true, tries: n, hintUsed }), done: true });
+      celebrate(n === 1 && !hintUsed);
       return;
     }
     const fb = feedbackFor({ correct: false, tries: n, hintUsed, mode });
     setFeedback(fb);
+    if (fb.retry) sounds.tryAgain();
+    else if (!evaluation) sounds.solution();
     if (ex.type === 'choice') setWrongIds((w) => [...w, response.optionId]);
     if (fb.retry && ex.type !== 'choice' && ex.type !== 'tokens') setResponse(null);
+  };
+
+  // Fête la réussite : plus grande si elle est obtenue du premier coup, sans aide.
+  const celebrate = (perfect) => {
+    const { x, y } = centerOf(actionsRef.current);
+    if (perfect) {
+      sounds.correct();
+      buzz([20, 40, 20]);
+      rainbow();
+      confetti({ x, y, count: 80 });
+    } else {
+      sounds.correctAfterRetry();
+      buzz(20);
+      confetti({ x, y, count: 40, power: 10 });
+    }
+    floatingStar(x, y - 40);
   };
 
   const finish = () => {
@@ -179,7 +204,9 @@ export function ExerciseView({ exercise: ex, mode = 'training', tts = true, onAn
       {feedback && (
         <div class={`feedback feedback--${feedback.tone} pop`} role="status" aria-live="polite">
           <div class="row" style={{ flexWrap: 'nowrap' }}>
-            <MascotFace size={52} mood={feedback.tone === 'success' ? 'wow' : 'think'} />
+            <span class={feedback.tone === 'success' ? 'mascot-jump' : ''} style={{ display: 'inline-flex' }}>
+              <MascotFace size={52} mood={feedback.tone === 'success' ? 'wow' : 'think'} />
+            </span>
             <strong>{feedback.message}</strong>
           </div>
           {feedback.tone === 'solution' && (
@@ -189,9 +216,9 @@ export function ExerciseView({ exercise: ex, mode = 'training', tts = true, onAn
         </div>
       )}
 
-      <div class="row" style={{ justifyContent: 'center' }}>
+      <div class="row" style={{ justifyContent: 'center' }} ref={actionsRef}>
         {!done && !evaluation && !showHint && (
-          <Button variant="ghost" size="small" onClick={() => { setShowHint(true); setHintUsed(true); }}>
+          <Button variant="ghost" size="small" onClick={() => { sounds.hint(); setShowHint(true); setHintUsed(true); }}>
             <Lightbulb size={20} /> {tries > 0 ? 'Oui, un indice' : 'Un indice ?'}
           </Button>
         )}

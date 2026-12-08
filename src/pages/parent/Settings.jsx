@@ -99,6 +99,18 @@ export function Settings({ onProfileChange }) {
               {[5, 10, 15, 20].map((d) => <option key={d} value={d}>{d} minutes</option>)}
             </select>
           </label>
+          <label class="field">Effets sonores
+            <select value={profile.sound === false ? 'off' : 'on'} onChange={(e) => save({ sound: e.currentTarget.value === 'on' })}>
+              <option value="on">Activés (sons et vibrations)</option>
+              <option value="off">Coupés</option>
+            </select>
+          </label>
+          <label class="field">Animations de fête
+            <select value={profile.effects === false ? 'off' : 'on'} onChange={(e) => save({ effects: e.currentTarget.value === 'on' })}>
+              <option value="on">Activées (confettis, arc-en-ciel)</option>
+              <option value="off">Désactivées</option>
+            </select>
+          </label>
           <label class="field">Lecture des consignes
             <select value={profile.tts ? 'on' : 'off'} onChange={(e) => save({ tts: e.currentTarget.value === 'on' })}>
               <option value="on">Activée (voix de l'appareil)</option>
@@ -106,6 +118,7 @@ export function Settings({ onProfileChange }) {
             </select>
           </label>
         </div>
+        <p class="small muted">Les animations sont aussi coupées automatiquement si le téléphone est réglé sur « réduire les animations ».</p>
         <p class="small muted">D'après la date, nous serions en période {guessPeriod()} (les dates de vacances varient selon la zone).</p>
       </section>
 

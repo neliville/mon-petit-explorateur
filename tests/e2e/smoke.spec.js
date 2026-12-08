@@ -61,6 +61,9 @@ test('parcours complet : profil, mission, persistance, espace parent, hors conne
     await answerCurrent(page);
   }
   await expect(page.getByText(/Mission accomplie/)).toBeVisible();
+  // fête de fin de mission : calque de confettis présent, sans bloquer les clics
+  await expect(page.locator('canvas.celebration-layer')).toHaveCount(1);
+  await expect(page.locator('canvas.celebration-layer')).toHaveCSS('pointer-events', 'none');
   await page.screenshot({ path: 'test-results/03-fin.png', fullPage: true });
   await page.getByRole('button', { name: "Retour à l'accueil" }).click();
   await page.reload();

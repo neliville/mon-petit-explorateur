@@ -10,6 +10,8 @@ import { Review } from '../pages/child/Review.jsx';
 import { Treasures } from '../pages/child/Treasures.jsx';
 import { SessionPlayer } from '../pages/child/SessionPlayer.jsx';
 import { UpdateBanner } from './UpdateBanner.jsx';
+import { setSoundEnabled } from '../services/sound.js';
+import { setCelebrationsEnabled } from '../services/celebration.js';
 
 /** L'espace parent est chargé à la demande pour alléger le démarrage. */
 function LazyParent(props) {
@@ -33,6 +35,11 @@ export function App() {
   useEffect(() => {
     if (route.parts[0] !== 'parent') setParentUnlocked(false);
   }, [route.parts[0]]);
+
+  useEffect(() => {
+    setSoundEnabled(profile?.sound !== false);
+    setCelebrationsEnabled(profile?.effects !== false);
+  }, [profile]);
 
   if (profile === undefined) return <div class="page"><p>Chargement…</p></div>;
   if (profile === null) return <Onboarding onDone={setProfile} />;

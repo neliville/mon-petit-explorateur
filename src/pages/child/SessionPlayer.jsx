@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { X, Star } from 'lucide-preact';
-import { useProfile } from '../../app/context.js';
+import { X, Star, Volume2, VolumeX } from 'lucide-preact';
+import { useProfile, useReloadProfile } from '../../app/context.js';
 import { navigate } from '../../app/router.js';
-import { getDraft, saveDraft, recordAttempt, finishSession } from '../../database/repositories.js';
+import { getDraft, saveDraft, recordAttempt, finishSession, updateProfile } from '../../database/repositories.js';
+import { sounds } from '../../services/sound.js';
+import { confettiRain, confetti } from '../../services/celebration.js';
 import { prepareNext, currentExercise, totalQuestions } from '../../features/missions/session.js';
 import { SKILL_BY_ID } from '../../features/curriculum/curriculum.js';
 import { ExerciseView } from '../../components/exercises/ExerciseView.jsx';
@@ -12,6 +14,7 @@ const MAX_ACTIVE_PER_QUESTION = 120000;
 
 export function SessionPlayer() {
   const profile = useProfile();
+  const reloadProfile = useReloadProfile();
   const [draft, setDraft] = useState(undefined);
   const [summary, setSummary] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -89,6 +92,10 @@ export function SessionPlayer() {
             {block?.label} · {skill?.childTitle} · {draft.results.length + 1}/{total}
           </p>
         </div>
+        <IconButton label={profile.sound === false ? 'Activer le son' : 'Couper le son'}
+          onClick={async () => { await updateProfile(profile.id, { sound: profile.sound === false }); reloadProfile(); }}>
+          {profile.sound === false ? <VolumeX size={24} /> : <Volume2 size={24} />}
+        </IconButton>
       </div>
       {exercise && (
         <div class="card">
@@ -105,13 +112,32 @@ function SessionSummary({ summary }) {
   const firstTry = summary.results.filter((r) => r.firstTry).length;
   const recovered = correct - firstTry;
   const stars = correct + 2;
+  const [shown, setShown] = useState(0);
+
+  // Fanfare, pluie de confettis et compteur d'étoiles qui monte.
+  useEffect(() => {
+    sounds.fanfare();
+    confettiRain();
+    const t1 = setTimeout(() => confetti({ x: window.innerWidth * 0.2, y: window.innerHeight * 0.8, count: 50 }), 500);
+    const t2 = setTimeout(() => confetti({ x: window.innerWidth * 0.8, y: window.innerHeight * 0.8, count: 50 }), 800);
+    let i = 0;
+    const step = Math.max(40, Math.floor(1200 / Math.max(1, stars)));
+    const timer = setInterval(() => {
+      i++;
+      setShown(i);
+      if (i % 3 === 0) sounds.star();
+      if (i >= stars) clearInterval(timer);
+    }, step);
+    return () => { clearTimeout(t1); clearTimeout(t2); clearInterval(timer); };
+  }, [stars]);
+
   return (
     <div class="page page--plain stack" style={{ textAlign: 'center', alignItems: 'center' }}>
-      <div class="pop"><MascotFace size={120} mood="wow" /></div>
-      <h1>{summary.type === 'mission' ? 'Mission accomplie !' : 'Séance terminée !'}</h1>
+      <div class="pop mascot-jump"><MascotFace size={120} mood="wow" /></div>
+      <h1 class="bounce">{summary.type === 'mission' ? 'Mission accomplie !' : 'Séance terminée !'}</h1>
       <div class="card stack" style={{ width: '100%' }}>
         <p style={{ fontSize: '22px', fontWeight: 800 }}>
-          <Star size={28} fill="#FFC857" color="#B07D00" aria-hidden="true" style={{ verticalAlign: 'middle' }} /> +{stars} étoiles
+          <Star size={28} fill="#FFC857" color="#B07D00" aria-hidden="true" style={{ verticalAlign: 'middle' }} /> +<span class="stars-count" aria-hidden="true">{shown}</span><span class="sr-only">{stars}</span> étoiles
         </p>
         <p>Tu as réussi <b>{correct}</b> question{correct > 1 ? 's' : ''} sur {n}.</p>
         {recovered > 0 && <p>Dont <b>{recovered}</b> en persévérant après une erreur : bravo pour tes efforts !</p>}
